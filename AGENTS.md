@@ -1,7 +1,7 @@
 # SixTT Studio 展示站 · 项目上下文
 
 > 给 AI Agent 的速查表：先读本文件，再读 [doc/交接.md](doc/交接.md)；按文件地图看具体文件，不要通读全仓。
-> 最后更新：2026-12-27（Astro 展示站 UI 已搭好、预览版；本地已 git init；未部署；统计已预留 Umami，未启用）
+> 最后更新：2026-12-27（预览版；已推 GitHub 私有仓库；托管改走 Cloudflare Workers，已加 wrangler.jsonc；未部署；统计已预留 Umami，未启用）
 
 ## 0. 事实纪律（硬性）
 
@@ -12,7 +12,7 @@
 
 ## 1. 一句话
 
-SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；本地已 `git init` 并提交，未部署，等待新建私有 GitHub 仓库后 push。
+SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管从 Pages 改走 **Cloudflare Workers**（Workers Builds + Static Assets，2026-12-27）；未部署。
 
 ## 2. 常用命令
 
@@ -44,7 +44,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `public/apps/` | 作品图标、截图、DIY 占位 SVG |
 | `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
 | `doc/交接.md` | 当前状态 / 下一步 / 最近改动（**新会话先读**） |
-| `doc/部署.md` | Cloudflare Pages 部署步骤 |
+| `doc/部署.md` | Cloudflare Workers 部署步骤 |
 | `README.md` | 面向人的概览、访问统计说明、发布前检查清单 |
 
 不要手改 `dist/`、`preview/`、`node_modules/`。
@@ -62,13 +62,13 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 ## 5. 用户的硬性要求（2026-12-26 起）
 
 - **不要自行部署、不要改 `preview: false`、不要把下载链接换成真地址**，除非用户明确要求发布。
-- 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.pages.dev` 链接外发。
-- 用户要发布 Pages（GitHub Pages / Cloudflare Pages）/ 上线 / 关预览时，**先提醒并确认**：
+- 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.workers.dev` 链接外发（Worker 级 Access 一并覆盖 workers.dev 与预览，见部署文档 §4）。
+- 用户要正式发布 / 上线 / 关预览时，**先提醒并确认**：
   - 隐私政策 / 用户协议仍是占位页（`src/data/copy.ts` 的 `privacy` / `terms`）；按事实写：记账 App 强制登录、uniCloud 云同步、双人共享、头像 / 待办 / 评论图片上云、账号注销与数据删除、联系方式；
   - App 端缺账号注销 / 数据删除入口（`D:\jizhang-app\docs\变现讨论与计划.md` 2026-12-17 记录）；
   - 下载链接是示例 `https://example.com/downloads/jizhang-1.4.8.apk`；**jizhang 仓库是私有的**，GitHub Releases 需登录，公开下载不可用；不要上传 `.signing/` / keystore / 密码；
   - 核对版本（1.4.8 / 148 / 15,344,294 字节，文档记载待上传；线上文档记载 1.4.2）和截图（当前 4 张来自 12-12）；
-  - 检查 `astro.config.mjs` 的 `site` / `base`：Cloudflare Pages 默认根路径不需要改；若改用 GitHub Pages 项目仓库，设 `base: '/仓库名/'`；自定义域名按托管商配置；
+  - 检查 `astro.config.mjs` 的 `site` / `base`：Cloudflare Workers 默认根路径不需要改；若改用 GitHub Pages 项目仓库，设 `base: '/仓库名/'`；自定义域名按托管商配置；
   - 英文文案是初稿，发布前用户自己过一遍；
   - 若启用 Umami：填好 Website ID，并把隐私政策占位页里“计划使用 Umami（无 Cookie）”改成实际说明。
 - 完整发布前清单在 [README.md](README.md) 的“发布前必做”。
@@ -92,6 +92,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - `npm run qa` 需要 preview 在 `http://127.0.0.1:4321` 且本机有 Edge；在 DSH 沙箱里浏览器子进程会被拦，需要 full access。
 - DSH 沙箱里 `npm install` 可能因缓存不在工作区失败；设置 `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'`。
 - DSH 沙箱里 `git push` 走 SSH 时，Git 自带的 msys `ssh.exe` 会报 `couldn't create signal pipe, Win32 error 5`；先设 `$env:GIT_SSH_COMMAND='C:/Windows/System32/OpenSSH/ssh.exe'` 再 push（Windows 自带 ssh 认证正常）。
+- Cloudflare 控制台（2026-12）新版没有 Pages 创建入口：Workers & Pages → Create application 只有 Workers 选项，官方文档的 “Continue to Pages” 链接在界面里看不到。项目已改走 Workers Builds + Static Assets，不要再在 Pages 入口上耗时间。
 
 ## 8. 验证
 
@@ -107,7 +108,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 ## 9. 文档索引
 
 - [doc/交接.md](doc/交接.md) — **新会话先读**
-- [doc/部署.md](doc/部署.md) — Cloudflare Pages 部署步骤与注意
+- [doc/部署.md](doc/部署.md) — Cloudflare Workers 部署步骤与注意（含 Access、workers.dev 子域名）
 - [README.md](README.md) — 概览 / 访问统计 / 发布前必做
 - [.env.example](.env.example) — Umami 环境变量模板
 - [.dsh/skills/session-handoff/SKILL.md](.dsh/skills/session-handoff/SKILL.md) — 本项目收尾流程
@@ -119,7 +120,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **Cloudflare Pages（已选，2026-12-27）** | 先用免费 `*.pages.dev`，不买域名；未部署；GitHub Pages 是备选；仓库私有 + 部署后 Access 保护（2026-12-27 选定） |
+| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `sixtt`、assets ./dist、404-page）；先用免费 `*.workers.dev`（目标 `sixtt.studio.workers.dev`，子域名在控制台改）；部署后 Worker 级 Access；未部署 |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |

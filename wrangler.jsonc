@@ -1,0 +1,10 @@
+{
+  // SixTT Studio 展示站：纯静态 Astro 输出，Workers Static Assets 直接托管 dist/
+  // Worker 名同时是 workers.dev 地址前半段；目标地址 sixtt.studio.workers.dev（子域名在 Cloudflare 控制台改）
+  "name": "sixtt",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
