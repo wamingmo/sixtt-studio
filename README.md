@@ -12,7 +12,7 @@
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管为 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；**2026-12-27 实测站点已上线，HTTP 200，仍带预览提示与 noindex**；仓库页面可匿名访问，推测已 public，以 GitHub 后台为准）。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：托管为 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；**2026-12-27 实测站点已上线，HTTP 200，仍带预览提示与 noindex**；仓库已核实为 public（Actions API `private:false`））。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
