@@ -12,7 +12,7 @@
 
 ## 1. 一句话
 
-SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（`site` / `base` 与 `.github/workflows/deploy.yml` 已配、本地 build 通过；待仓库改 public、Pages 开启）。
+SixTT Studio 是 622 工作室的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（`site` / `base` 与 `.github/workflows/deploy.yml` 已配、本地 build 通过；待仓库改 public、Pages 开启）。
 
 ## 2. 常用命令
 
@@ -57,7 +57,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **路由**：中文在根路径、英文在 `/en/`；站内链接必须用 `href()`（`src/lib/url.ts`），语言切换由页面传 `altPath`。部署到子路径时只改 `astro.config.mjs` 的 `base`。
 - **记账 App 事实**：来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版 / docs/变现讨论与计划）；强制登录 + uniCloud 云同步 + 双人共享；不是公开上架产品；官网用的图标 / 截图来自 App 仓库（见 README）。不编功能、版本、上架状态。
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材待补，不要编。
-- **品牌 / 署名**：`SixTT Studio`（用户 2026-12-26 定）；“622 出品”用于作品署名。
+- **品牌 / 署名**：`SixTT Studio`（用户 2026-12-26 定）；“622 出品”用于作品署名。2026-12-27 用户要求文案里不要“宿舍”（显得像学生）：站内“宿舍 / Room 622”统一改成“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。
 
 ## 5. 用户的硬性要求（2026-12-26 起）
 

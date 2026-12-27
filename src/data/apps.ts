@@ -59,7 +59,7 @@ const jizhang: AppInfo = {
   version: '1.4.8',
   size: { zh: '约 15 MB', en: '~15 MB' },
   price: { zh: '免费', en: 'Free' },
-  credit: { zh: '622 出品', en: 'From Room 622' },
+  credit: { zh: '622 出品', en: 'From Studio 622' },
   tags: {
     zh: ['记账', '共享账本', '多主题'],
     en: ['Bookkeeping', 'Shared ledger', 'Themes'],
@@ -219,11 +219,11 @@ const diyCard: AppInfo = {
   tagline: { zh: '一个 DIY 卡片的网页。', en: 'A DIY card maker for the web.' },
   description: {
     zh: '622 的另一件作品：一个可以 DIY 卡片的网页。介绍、截图和在线体验还在整理中。',
-    en: "Room 622's next project: a web app for making your own cards. The intro, screenshots and a live demo are on their way.",
+    en: "Studio 622's next project: a web app for making your own cards. The intro, screenshots and a live demo are on their way.",
   },
   meta: { zh: 'Web · 即将上线', en: 'Web · Coming soon' },
   platform: { zh: 'Web', en: 'Web' },
-  credit: { zh: '622 出品', en: 'From Room 622' },
+  credit: { zh: '622 出品', en: 'From Studio 622' },
   tags: {
     zh: ['Web', 'DIY 卡片'],
     en: ['Web', 'DIY cards'],
