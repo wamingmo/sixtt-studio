@@ -1,7 +1,7 @@
 # SixTT Studio 展示站 · 项目上下文
 
 > 给 AI Agent 的速查表：先读本文件，再读 [doc/交接.md](doc/交接.md)；按文件地图看具体文件，不要通读全仓。
-> 最后更新：2026-12-27（预览版；GitHub 私有仓库；托管改为 GitHub Pages 项目站点 https://wamingmo.github.io/sixtt-studio/：site/base 与 workflow 已配，本地构建通过，仓库待 public、Pages 待开启；统计已预留 Umami，未启用）
+> 最后更新：2026-12-27（预览版；GitHub 仓库；托管为 GitHub Pages 项目站点 https://wamingmo.github.io/sixtt-studio/：site/base 与 workflow 已配，本地构建通过，Pages Source 已选 GitHub Actions（14:18 用户截图），仓库是否 public / 首次部署结果待确认；统计已预留 Umami，未启用）
 
 ## 0. 事实纪律（硬性）
 
@@ -12,7 +12,7 @@
 
 ## 1. 一句话
 
-SixTT Studio 是 622 工作室的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（`site` / `base` 与 `.github/workflows/deploy.yml` 已配、本地 build 通过；待仓库改 public、Pages 开启）。
+SixTT Studio 是 622 工作室的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 仓库 `wamingmo/sixtt-studio`；托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（`site` / `base` 与 `.github/workflows/deploy.yml` 已配、本地 build 通过；Pages Source 已选 GitHub Actions（14:18 用户截图），待确认仓库 public 与首次部署结果）。
 
 ## 2. 常用命令
 
@@ -66,7 +66,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 - **不要自行部署、不要改 `preview: false`、不要把下载链接换成真地址**，除非用户明确要求发布。
 - 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.workers.dev` 链接外发（Worker 级 Access 一并覆盖 workers.dev 与预览；该方案已放弃，见部署文档 §3 历史）。
-- 2026-12-27 14:06：用户无可用付款方式（无 Apple Pay / PayPal / 银行卡）→ Cloudflare Zero Trust Free 无法激活 → Worker 级 Access 暂停；用户决定改回 **GitHub Pages**。14:12 已按用户要求配成项目站点 `https://wamingmo.github.io/sixtt-studio/`（`astro.config.mjs` 的 site/base + `.github/workflows/deploy.yml`），本地 build 通过；**仓库仍 private、Pages 未开启**（免费账号需 public）。博客在 `wamingmo.github.io` 根路径，本站是项目站点，两个仓库互不干扰。Cloudflare Worker 保留、workers.dev 仍 disabled。
+- 2026-12-27 14:06：用户无可用付款方式（无 Apple Pay / PayPal / 银行卡）→ Cloudflare Zero Trust Free 无法激活 → Worker 级 Access 暂停；用户决定改回 **GitHub Pages**。14:12 已配成项目站点 `https://wamingmo.github.io/sixtt-studio/`（`astro.config.mjs` 的 site/base + `.github/workflows/deploy.yml`）；14:18 用户截图显示 **Pages → Source 已选 GitHub Actions**（用户没有点 Jekyll / Static HTML 的 Configure）。**仓库是否已改 public、Actions 是否部署成功：未确认**（本机 curl github 000）。博客在 `wamingmo.github.io` 根路径，本站是项目站点，两个仓库互不干扰。Cloudflare Worker 保留、workers.dev 仍 disabled。
 - 用户要正式发布 / 上线 / 关预览时，**先提醒并确认**：
   - 隐私政策 / 用户协议仍是占位页（`src/data/copy.ts` 的 `privacy` / `terms`）；按事实写：记账 App 强制登录、uniCloud 云同步、双人共享、头像 / 待办 / 评论图片上云、账号注销与数据删除、联系方式；
   - App 端缺账号注销 / 数据删除入口（`D:\jizhang-app\docs\变现讨论与计划.md` 2026-12-17 记录）；
@@ -94,7 +94,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - `.phone` 的 `position: relative` 写在 hero 之后，会盖掉 hero 手机的 `position: absolute`；需要绝对定位时用 `.phone.xxx` 提高优先级（已踩过）。
 - 用 `msedge --headless --screenshot --window-size=390,...` 截手机尺寸会错位（窗口最小宽度）；用 `scripts/qa-shots.mjs` 的 CDP `Emulation.setDeviceMetricsOverride`。横向溢出以 `innerWidth === scrollWidth` 判断，不能只看截图。
 - `npm run qa` 需要 preview 在 `http://127.0.0.1:4321` 且本机有 Edge；现在站点 `base` 是 `/sixtt-studio/`，跑 QA 要设 `SITE_URL=http://127.0.0.1:4321/sixtt-studio`（脚本按 `SITE_URL + 站内路径` 访问；默认的 4321 根地址会 404）。在 DSH 沙箱里浏览器子进程会被拦，需要 full access。
-- GitHub Pages 免费账号只能从 **public** 仓库发布（私有仓库 Pages 要 GitHub Pro）；仓库 `wamingmo/sixtt-studio` 目前是 private，要开 Pages 必须先改 public（用户确认后方可，公开源码含 `doc/`、`AGENTS.md`）。用户站点 `wamingmo.github.io`（博客）与项目站点 `wamingmo.github.io/sixtt-studio/` 是两个仓库、两套 Pages 配置，互不干扰。
+- GitHub Pages 免费账号只能从 **public** 仓库发布（私有仓库 Pages 要 GitHub Pro）；仓库 `wamingmo/sixtt-studio` 曾为 private，**是否已改 public 待确认**（用户确认后方可公开，公开源码含 `doc/`、`AGENTS.md`）。用户站点 `wamingmo.github.io`（博客）与项目站点 `wamingmo.github.io/sixtt-studio/` 是两个仓库、两套 Pages 配置，互不干扰。
 - DSH 沙箱里 `npm install` 可能因缓存不在工作区失败；设置 `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'`。
 - DSH 沙箱里 `git push` 走 SSH 时，Git 自带的 msys `ssh.exe` 会报 `couldn't create signal pipe, Win32 error 5`；先设 `$env:GIT_SSH_COMMAND='C:/Windows/System32/OpenSSH/ssh.exe'` 再 push（Windows 自带 ssh 认证正常）。
 - Cloudflare 控制台（2026-12）新版没有 Pages 创建入口：Workers & Pages → Create application 只有 Workers 选项，官方文档的 “Continue to Pages” 链接在界面里看不到。（这是当时改走 Workers 的原因；2026-12-27 14:12 已改回 GitHub Pages，不再走 Cloudflare Workers。）
@@ -107,7 +107,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | --- | --- | --- |
 | `npm run build` | 静态构建 / 页面生成 | 2026-12-27 已验证通过，15 页；改 GitHub Pages base `/sixtt-studio/` 后再次验证通过，产物链接均带 `/sixtt-studio/` 前缀 |
 | `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 2026-12-27 已通过（预览服务 + Edge）；本轮改 base 后未重跑（需 `SITE_URL` 带 base） |
-| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | GitHub Pages：未部署（仓库待 public、Pages 待开启）；此前 Workers 首次部署成功（`vibe.sixtt.workers.dev`）但本机 DNS 被污染/超时，且 workers.dev 之后显示 Disabled |
+| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | GitHub Pages：首次部署未确认（Pages Source 已选 GitHub Actions；本机 curl github 000 无法核实）；此前 Workers 首次部署成功（`vibe.sixtt.workers.dev`）但本机 DNS 被污染/超时，且 workers.dev 之后显示 Disabled |
 | Umami 后台 | 页面访问 / `download-*` 点击 | 未验证；未启用 |
 
 项目没有单测 / CI（当前只有构建与 QA 脚本）。英文文案是 AI 初稿，非用户审校版。
@@ -128,7 +128,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **GitHub Pages 项目站点（2026-12-27 14:12 起；此前 Cloudflare Workers 已放弃）** | URL `https://wamingmo.github.io/sixtt-studio/`；仓库 `wamingmo/sixtt-studio`（需 public）；`astro.config.mjs` site/base 已配（`base: '/sixtt-studio/'`）；`.github/workflows/deploy.yml` 已加；待仓库 public + Pages Source 选 GitHub Actions。Cloudflare Worker `vibe`（`wrangler.jsonc`、`vibe.sixtt.workers.dev`）保留但未公开、Access 未加，建议日后删除/断开 |
+| 托管 | **GitHub Pages 项目站点（2026-12-27 14:12 起；此前 Cloudflare Workers 已放弃）** | URL `https://wamingmo.github.io/sixtt-studio/`；仓库 `wamingmo/sixtt-studio`（需 public）；`astro.config.mjs` site/base 已配（`base: '/sixtt-studio/'`）；`.github/workflows/deploy.yml` 已加；**Pages Source 已选 GitHub Actions（14:18 用户截图）**；待确认仓库 public 与首次部署结果。Cloudflare Worker `vibe`（`wrangler.jsonc`、`vibe.sixtt.workers.dev`）保留但未公开、Access 未加，建议日后删除/断开 |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |

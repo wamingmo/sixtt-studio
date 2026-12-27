@@ -12,7 +12,7 @@
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配，本地 build 通过；**仓库仍 private、Pages 未开启**，免费账号需改 public 才能发布）。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配，本地 build 通过；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；仓库是否已改 public、首次部署是否成功待确认（本机无法访问 github））。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
@@ -57,7 +57,7 @@ npm run preview    # 预览构建产物：http://localhost:4321/sixtt-studio/
 
 ## 托管（已定：GitHub Pages 项目站点）
 
-2026-12-27 14:12 起改用 **GitHub Pages 项目站点**：`https://wamingmo.github.io/sixtt-studio/`。博客在 `wamingmo.github.io` 根路径（用户站点仓库 `wamingmo.github.io`），本站是同一账号下的项目站点，两个仓库、两套 Pages 配置互不干扰。仓库需 public（免费账号）、Settings → Pages → Source 选 GitHub Actions；`.github/workflows/deploy.yml` 负责 Node 24 构建并部署 `dist/`。`astro.config.mjs` 已设 `site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`；以后买域名可给仓库加 Custom domain，并把 `base` 改回 `'/'`。完整步骤见 [doc/部署.md](doc/部署.md)。此前 Cloudflare Workers / Access 方案已放弃（Zero Trust Free 激活需付款方式，用户无；workers.dev 在本机 DNS 被污染/超时）。
+2026-12-27 14:12 起改用 **GitHub Pages 项目站点**：`https://wamingmo.github.io/sixtt-studio/`。博客在 `wamingmo.github.io` 根路径（用户站点仓库 `wamingmo.github.io`），本站是同一账号下的项目站点，两个仓库、两套 Pages 配置互不干扰。仓库需 public（免费账号）；Settings → Pages → Source 已选 GitHub Actions（14:18 用户截图）；`.github/workflows/deploy.yml` 负责 Node 24 构建并部署 `dist/`。`astro.config.mjs` 已设 `site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`；以后买域名可给仓库加 Custom domain，并把 `base` 改回 `'/'`。完整步骤见 [doc/部署.md](doc/部署.md)。此前 Cloudflare Workers / Access 方案已放弃（Zero Trust Free 激活需付款方式，用户无；workers.dev 在本机 DNS 被污染/超时）。
 
 ## 项目结构
 
