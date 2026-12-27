@@ -94,7 +94,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 - `.phone` 的 `position: relative` 写在 hero 之后，会盖掉 hero 手机的 `position: absolute`；需要绝对定位时用 `.phone.xxx` 提高优先级（已踩过）。
 - 用 `msedge --headless --screenshot --window-size=390,...` 截手机尺寸会错位（窗口最小宽度）；用 `scripts/qa-shots.mjs` 的 CDP `Emulation.setDeviceMetricsOverride`。横向溢出以 `innerWidth === scrollWidth` 判断，不能只看截图。
-- `npm run qa` 需要 preview 在 `http://127.0.0.1:4321` 且本机有 Edge；现在站点 `base` 是 `/sixtt-studio/`，跑 QA 要设 `SITE_URL=http://127.0.0.1:4321/sixtt-studio`（脚本按 `SITE_URL + 站内路径` 访问；默认的 4321 根地址会 404）。在 DSH 沙箱里浏览器子进程会被拦，需要 full access。
+- `npm run qa` 需要 preview 在 4321 且本机有 Edge；现在站点 `base` 是 `/sixtt-studio/`，跑 QA 要设 `SITE_URL=http://localhost:4321/sixtt-studio`（脚本按 `SITE_URL + 站内路径` 访问；默认的 4321 根地址会 404）。**Astro 7 preview 可能只监听 IPv6 `::1`**：2026-12-27 实测 `127.0.0.1:4321` 被拒、`localhost` / `[::1]` 可达，QA 用 `localhost`。在 DSH 沙箱里启动 Edge 需要 full access（workspace-write 下报 `No Edge page target`）。
 - GitHub Pages 免费账号只能从 **public** 仓库发布（私有仓库 Pages 要 GitHub Pro）；仓库 `wamingmo/sixtt-studio` 曾为 private，**2026-12-27 已核实为 public**（Actions API `private:false`；公开源码含 `doc/`、`AGENTS.md`）。用户站点 `wamingmo.github.io`（博客）与项目站点 `wamingmo.github.io/sixtt-studio/` 是两个仓库、两套 Pages 配置，互不干扰。
 - DSH 沙箱里 `npm install` 可能因缓存不在工作区失败；设置 `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'`。
 - DSH 沙箱里 `git push` 走 SSH 时，Git 自带的 msys `ssh.exe` 会报 `couldn't create signal pipe, Win32 error 5`；先设 `$env:GIT_SSH_COMMAND='C:/Windows/System32/OpenSSH/ssh.exe'` 再 push（Windows 自带 ssh 认证正常）。
