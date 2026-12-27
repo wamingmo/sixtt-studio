@@ -120,7 +120,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `sixtt`、assets ./dist、404-page）；先用免费 `*.workers.dev`（目标 `sixtt.studio.workers.dev`，子域名在控制台改）；部署后 Worker 级 Access；未部署 |
+| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；先用免费 `*.workers.dev`（目标 `vibe.sixtt.workers.dev`，账号子域名 `sixtt`）；部署后 Worker 级 Access；未部署 |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |
