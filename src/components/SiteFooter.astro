@@ -1,0 +1,73 @@
+---
+import { getCopy } from '../data/copy';
+import { site } from '../data/site';
+import { apps } from '../data/apps';
+import { href, homePath, localePath } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const home = homePath(lang);
+const worksHref = href(`${home}#works`);
+const aboutHref = href(localePath(lang, '/about/'));
+const supportHref = href(localePath(lang, '/support/'));
+const privacyHref = href(localePath(lang, '/privacy/'));
+const termsHref = href(localePath(lang, '/terms/'));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-col--brand">
+        <a class="footer-brand" href={href(home)} aria-label={t.nav.brandAria}>
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">SixTT<span class="brand-sub">Studio</span></span>
+        </a>
+        <p class="footer-tagline">{t.home.aboutText2}</p>
+        <p class="footer-origin">{t.about.roomCaption}</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">{t.common.footerWorks}</h2>
+        <ul class="footer-list">
+          {apps.map((app) => (
+            <li>
+              <a href={href(localePath(lang, `/apps/${app.slug}/`))}>{app.name[lang]}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">{t.common.footerSite}</h2>
+        <ul class="footer-list">
+          <li><a href={worksHref}>{t.nav.works}</a></li>
+          <li><a href={aboutHref}>{t.nav.about}</a></li>
+          <li><a href={supportHref}>{t.nav.support}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">{t.common.footerContact}</h2>
+        <ul class="footer-list">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {site.preview && <p class="footer-preview">{t.common.previewNote}</p>}
+
+    <div class="footer-bottom">
+      <p>{t.common.copyright}</p>
+      <div class="footer-bottom-links">
+        <a href={privacyHref}>{t.common.privacy}</a>
+        <a href={termsHref}>{t.common.terms}</a>
+      </div>
+    </div>
+  </div>
+</footer>

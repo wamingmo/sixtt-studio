@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCopy } from '../data/copy';
+import { apps } from '../data/apps';
+import { site } from '../data/site';
+import { href, homePath, localePath } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const altPath = lang === 'zh' ? '/en/about/' : '/about/';
+const worksHref = href(`${homePath(lang)}#works`);
+const appHref = (slug: string) => href(localePath(lang, `/apps/${slug}/`));
+---
+
+<BaseLayout lang={lang} title={t.meta.aboutTitle} description={t.meta.aboutDesc}>
+  <SiteHeader lang={lang} altPath={altPath} current="about" />
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">{t.about.eyebrow}</p>
+        <h1 class="page-title">{t.about.title}</h1>
+        <p class="page-lead">{t.about.lead}</p>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="about-band about-band--page">
+          <div class="about-brand" aria-hidden="true">
+            <span class="about-number">6<span class="about-dot">·</span>22</span>
+            <span class="about-caption">{t.about.roomCaption}</span>
+          </div>
+          <div class="about-copy">
+            <h2 class="section-title">{t.about.originTitle}</h2>
+            {t.about.paragraphs.map((paragraph) => (
+              <p class="about-text">{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">{t.about.worksKicker}</p>
+            <h2 class="section-title">{t.about.worksTitle}</h2>
+          </div>
+        </div>
+
+        <div class="mini-works">
+          {apps.map((app) => (
+            <a class="mini-work" href={appHref(app.slug)}>
+              <span class="work-icon">
+                <img src={href(app.icon)} alt="" width="48" height="48" loading="lazy" />
+              </span>
+              <span class="mini-work-copy">
+                <strong>{app.name[lang]}</strong>
+                <span class="mini-work-tagline">{app.tagline[lang]}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="kicker">{t.about.contactKicker}</p>
+            <h2>{t.about.contactTitle}</h2>
+            <p>{t.about.contactText}</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn--primary" href={`mailto:${site.email}`}>{t.about.emailCta}</a>
+            <a class="btn btn--ghost" href={site.github} target="_blank" rel="noopener noreferrer">
+              {t.about.githubCta}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

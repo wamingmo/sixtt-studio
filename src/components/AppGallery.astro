@@ -1,0 +1,70 @@
+---
+import { getCopy } from '../data/copy';
+import { href } from '../lib/url';
+import type { Lang } from '../data/lang';
+import type { AppScreenshot } from '../data/apps';
+
+interface Props {
+  screenshots: AppScreenshot[];
+  lang: Lang;
+  appName: string;
+}
+
+const { screenshots, lang, appName } = Astro.props;
+const t = getCopy(lang);
+---
+
+<div class="gallery" data-gallery>
+  {screenshots.map((shot, index) => (
+    <button
+      class="gallery-item"
+      type="button"
+      data-gallery-item
+      data-full={href(shot.src)}
+      data-alt={shot.alt[lang]}
+      aria-label={shot.alt[lang]}
+    >
+      <span class="phone" aria-hidden="true">
+        <img src={href(shot.src)} alt="" width="780" height="1688" loading={index === 0 ? 'eager' : 'lazy'} />
+      </span>
+    </button>
+  ))}
+</div>
+
+<dialog class="lightbox" data-lightbox aria-label={`${appName} — ${t.detail.screenshotsTitle}`}>
+  <div class="lightbox-inner">
+    <img data-lightbox-img src="" alt="" />
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label={t.detail.lightboxClose}>×</button>
+  </div>
+</dialog>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const image = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+
+  if (gallery && dialog && image) {
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    gallery.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const item = target.closest<HTMLButtonElement>('[data-gallery-item]');
+      if (!item) return;
+
+      image.src = item.dataset.full ?? '';
+      image.alt = item.dataset.alt ?? '';
+
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    });
+
+    closeButton?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

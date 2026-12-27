@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCopy } from '../data/copy';
+import { href, homePath } from '../lib/url';
+
+const zh = getCopy('zh');
+const en = getCopy('en');
+---
+
+<BaseLayout lang="zh" title={zh.meta.notFoundTitle} description={zh.meta.notFoundDesc}>
+  <SiteHeader lang="zh" altPath="/en/" />
+
+  <main id="main">
+    <div class="container">
+      <section class="not-found">
+        <span class="code" aria-hidden="true">404</span>
+        <h1>{zh.notFound.title}</h1>
+        <p>{zh.notFound.text}</p>
+        <p lang="en">{en.notFound.title} {en.notFound.text}</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={href(homePath('zh'))}>{zh.notFound.cta}</a>
+          <a class="btn btn--ghost" href={href(homePath('en'))}>{en.notFound.cta}</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter lang="zh" />
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import { getCopy } from '../data/copy';
+import { site } from '../data/site';
+import { href, homePath, localePath } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+  altPath: string;
+  current?: 'works' | 'about' | 'support';
+}
+
+const { lang, altPath, current } = Astro.props;
+const t = getCopy(lang);
+const home = homePath(lang);
+const worksHref = href(`${home}#works`);
+const aboutHref = href(localePath(lang, '/about/'));
+const supportHref = href(localePath(lang, '/support/'));
+const altHref = href(altPath);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={href(home)} aria-label={t.nav.brandAria}>
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">SixTT<span class="brand-sub">Studio</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
+      <a class="nav-link" href={worksHref} aria-current={current === 'works' ? 'page' : undefined}>{t.nav.works}</a>
+      <a class="nav-link" href={aboutHref} aria-current={current === 'about' ? 'page' : undefined}>{t.nav.about}</a>
+      <a class="nav-link" href={supportHref} aria-current={current === 'support' ? 'page' : undefined}>{t.nav.support}</a>
+      <a class="nav-link" href={site.github} target="_blank" rel="noopener noreferrer">{t.nav.github}</a>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="lang-switch"
+        href={altHref}
+        hreflang={lang === 'zh' ? 'en' : 'zh-CN'}
+        lang={lang === 'zh' ? 'en' : 'zh-CN'}
+        aria-label={t.nav.switchAria}>{t.nav.switch}</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label={t.nav.menu}
+        data-label-open={t.nav.menu}
+        data-label-close={t.nav.menuClose}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+    };
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

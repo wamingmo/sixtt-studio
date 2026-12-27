@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCopy } from '../data/copy';
+import { site } from '../data/site';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+  kind: 'privacy' | 'terms';
+}
+
+const { lang, kind } = Astro.props;
+const t = getCopy(lang);
+const page = kind === 'privacy' ? t.privacy : t.terms;
+const title = kind === 'privacy' ? t.meta.privacyTitle : t.meta.termsTitle;
+const description = kind === 'privacy' ? t.meta.privacyDesc : t.meta.termsDesc;
+const altPath = lang === 'zh' ? `/en/${kind}/` : `/${kind}/`;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <SiteHeader lang={lang} altPath={altPath} />
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">{page.eyebrow}</p>
+        <h1 class="page-title">{page.title}</h1>
+        <p class="page-lead">{page.lead}</p>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="legal-card">
+          <span class="legal-badge">{page.badge}</span>
+          <h2>{page.boxTitle}</h2>
+          <ul class="legal-list">
+            {page.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="legal-note">{page.note}</p>
+          <p class="fineprint">
+            {lang === 'zh' ? '有疑问可以发邮件到 ' : 'Questions? Email '}
+            <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

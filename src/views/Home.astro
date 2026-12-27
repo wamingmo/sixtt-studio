@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCopy } from '../data/copy';
+import { apps } from '../data/apps';
+import { href, localePath } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const altPath = lang === 'zh' ? '/en/' : '/';
+const aboutHref = href(localePath(lang, '/about/'));
+const supportHref = href(localePath(lang, '/support/'));
+const appHref = (slug: string) => href(localePath(lang, `/apps/${slug}/`));
+
+const featured = apps.find((app) => app.status === 'live') ?? apps[0]!;
+const heroMain = featured.screenshots[0]?.src ?? featured.icon;
+const heroSide = featured.screenshots[2]?.src;
+---
+
+<BaseLayout lang={lang} title={t.meta.homeTitle} description={t.meta.homeDesc}>
+  <SiteHeader lang={lang} altPath={altPath} current="works" />
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">{t.home.eyebrow}</p>
+          <h1 class="hero-title" set:html={`${t.home.titleLine1}<br />${t.home.titleLine2}`}></h1>
+          <p class="hero-lead">{t.home.lead}</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="#works">
+              {t.home.ctaWorks} <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href={aboutHref}>{t.home.ctaAbout}</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-watermark">622</span>
+          <div class="hero-phones">
+            <div class="phone hero-phone-main">
+              <img src={href(heroMain)} alt="" width="780" height="1688" fetchpriority="high" />
+            </div>
+            {heroSide && (
+              <div class="phone hero-phone-side">
+                <img src={href(heroSide)} alt="" width="780" height="1688" loading="lazy" />
+              </div>
+            )}
+          </div>
+          <div class="hero-sticker">
+            <img src={href(featured.icon)} alt="" width="36" height="36" />
+            <div>
+              <strong>{featured.name[lang]}</strong>
+              <span>{t.home.stickerNote}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush" id="works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">{t.home.worksKicker}</p>
+            <h2 class="section-title">{t.home.worksTitle}</h2>
+          </div>
+          <p class="section-desc">{t.home.worksDesc}</p>
+        </div>
+
+        <div class="works-grid">
+          {apps.map((app) => (
+            <a
+              class="work-card"
+              href={appHref(app.slug)}
+              style={`--accent: ${app.accent}; --accent-soft: ${app.accentSoft};`}
+            >
+              <div class="work-head">
+                <span class="work-icon">
+                  <img src={href(app.icon)} alt="" width="62" height="62" loading="lazy" />
+                </span>
+                <div>
+                  <h3 class="work-name">{app.name[lang]}</h3>
+                  <p class="work-meta">{app.meta[lang]}</p>
+                </div>
+                {app.status === 'upcoming' && <span class="work-badge">{t.common.comingSoon}</span>}
+              </div>
+
+              <p class="work-tagline">{app.tagline[lang]}</p>
+              <ul class="work-tags">
+                {app.tags[lang].map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+
+              <span class="work-cta">
+                {app.status === 'live' ? t.home.cardView : t.home.cardSoonCta}
+                <span class="arrow" aria-hidden="true">→</span>
+              </span>
+
+              <div
+                class={`work-visual${app.status === 'upcoming' ? ' work-visual--cover' : ''}`}
+                aria-hidden="true"
+              >
+                {app.status === 'live' && app.screenshots[0] ? (
+                  <div class="phone phone--card">
+                    <img src={href(app.screenshots[0].src)} alt="" width="780" height="1688" loading="lazy" />
+                  </div>
+                ) : app.cover ? (
+                  <img src={href(app.cover)} alt="" width="600" height="720" loading="lazy" />
+                ) : null}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="about-band">
+          <div class="about-brand" aria-hidden="true">
+            <span class="about-number">6<span class="about-dot">·</span>22</span>
+            <span class="about-caption">{t.home.aboutCaption}</span>
+          </div>
+          <div class="about-copy">
+            <p class="kicker">{t.home.aboutKicker}</p>
+            <h2 class="section-title">{t.home.aboutTitle}</h2>
+            <p class="about-text">{t.home.aboutText1}</p>
+            <p class="about-text">{t.home.aboutText2}</p>
+            <a class="text-link" href={aboutHref}>
+              {t.home.aboutCta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="support-band">
+          <p class="kicker">{t.home.supportKicker}</p>
+          <h2 class="section-title">{t.home.supportTitle}</h2>
+          <p class="support-text">{t.home.supportText}</p>
+          <a class="btn btn--primary btn--lg" href={supportHref}>{t.home.supportCta}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

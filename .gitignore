@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+preview/
+.edge-profile*/
+.env
+.env.*
+!.env.example
+.DS_Store

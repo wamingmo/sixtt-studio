@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCopy } from '../data/copy';
+import { site } from '../data/site';
+import { href, homePath, localePath } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const altPath = lang === 'zh' ? '/en/support/' : '/support/';
+const worksHref = href(`${homePath(lang)}#works`);
+---
+
+<BaseLayout lang={lang} title={t.meta.supportTitle} description={t.meta.supportDesc}>
+  <SiteHeader lang={lang} altPath={altPath} current="support" />
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">{t.support.eyebrow}</p>
+        <h1 class="page-title">{t.support.title}</h1>
+        <p class="page-lead">{t.support.lead}</p>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="support-page-card">
+          <h2 class="section-title">{t.support.cardTitle}</h2>
+          <p>{t.support.cardText}</p>
+
+          <div class="ways-grid">
+            {t.support.ways.map((way) => (
+              <div class="way">
+                <h3>{way.title}</h3>
+                <p>{way.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="kicker">{t.about.contactKicker}</p>
+            <h2>{t.support.mailTitle}</h2>
+            <p>{t.support.mailText}</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn--primary" href={`mailto:${site.email}`}>{t.support.mailCta}</a>
+            <a class="btn btn--ghost" href={worksHref}>{t.support.backWorksCta}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { getCopy } from '../data/copy';
+import { site } from '../data/site';
+import { href } from '../lib/url';
+import type { Lang } from '../data/lang';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = getCopy(lang);
+
+// 只有生产构建、非预览版、且配置了 Website ID 时才启用统计。
+const umami = site.analytics.umami;
+const umamiWebsiteId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || umami.websiteId).trim();
+const umamiScriptUrl = (import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || umami.scriptUrl).trim();
+const analyticsEnabled = import.meta.env.PROD && !site.preview && Boolean(umamiWebsiteId);
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={site.preview ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <meta name="theme-color" content="#fff9f5" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SixTT Studio" />
+    <meta name="twitter:card" content="summary" />
+    {
+      analyticsEnabled && (
+        <script is:inline defer src={umamiScriptUrl} data-website-id={umamiWebsiteId} />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.common.skip}</a>
+    <slot />
+  </body>
+</html>
