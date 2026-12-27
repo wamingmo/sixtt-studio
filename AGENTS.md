@@ -93,6 +93,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - DSH 沙箱里 `npm install` 可能因缓存不在工作区失败；设置 `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'`。
 - DSH 沙箱里 `git push` 走 SSH 时，Git 自带的 msys `ssh.exe` 会报 `couldn't create signal pipe, Win32 error 5`；先设 `$env:GIT_SSH_COMMAND='C:/Windows/System32/OpenSSH/ssh.exe'` 再 push（Windows 自带 ssh 认证正常）。
 - Cloudflare 控制台（2026-12）新版没有 Pages 创建入口：Workers & Pages → Create application 只有 Workers 选项，官方文档的 “Continue to Pages” 链接在界面里看不到。项目已改走 Workers Builds + Static Assets，不要再在 Pages 入口上耗时间。
+- Cloudflare Workers 级 Access（2026-12 界面）：没有单独的 “Access” 标签，选项在 Worker 的 **Security** 标签；账号未建 Zero Trust 组织时只显示 “Set up Zero Trust”，要先建组织和认证域名（Free）才会出现保护选项。别再把用户指去不存在的 Access 标签（已踩过）。
 
 ## 8. 验证
 
