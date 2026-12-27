@@ -45,6 +45,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
 | `doc/交接.md` | 当前状态 / 下一步 / 最近改动（**新会话先读**） |
 | `doc/部署.md` | GitHub Pages 部署步骤 + Cloudflare Workers 历史 |
+| `doc/添加作品指南.md` | 给协作/自己加作品的字段、素材、约束与 PR 流程（2026-12-27 加） |
 | `README.md` | 面向人的概览、访问统计说明、发布前检查清单 |
 
 不要手改 `dist/`、`preview/`、`node_modules/`。
@@ -58,6 +59,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **记账 App 事实**：来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版 / docs/变现讨论与计划）；强制登录 + uniCloud 云同步 + 双人共享；不是公开上架产品；官网用的图标 / 截图来自 App 仓库（见 README）。不编功能、版本、上架状态。
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材待补，不要编。
 - **品牌 / 署名**：`SixTT Studio`（用户 2026-12-26 定）；“622 出品”用于作品署名。2026-12-27 用户要求文案里不要“宿舍”（显得像学生）：站内“宿舍 / Room 622”统一改成“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。
+- **GitHub 链接**：`src/data/site.ts` 的 `github` 指向项目仓库 `https://github.com/wamingmo/sixtt-studio`（导航 / 页脚 / 关于页共用，2026-12-27 从个人主页改来）。
 
 ## 5. 用户的硬性要求（2026-12-26 起）
 
@@ -78,7 +80,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 | 想改什么 | 动哪里 |
 | --- | --- |
-| 加 / 改作品 | `src/data/apps.ts` 加条目 → 素材放 `public/apps/<slug>/` → `npm run build` → `npm run qa` |
+| 加 / 改作品 | 先读 `doc/添加作品指南.md` → `src/data/apps.ts` 加条目 → 素材放 `public/apps/<slug>/` → `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
 | 改界面文案（中英） | `src/data/copy.ts`（`zh` / `en` 同步） |
 | 改视觉 / 主题色 | `src/styles/global.css`（变量在 `:root`） |
 | 改首页 / 详情 / 关于 / 支持 | `src/views/*.astro`，路由在 `src/pages/` |
@@ -113,6 +115,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 - [doc/交接.md](doc/交接.md) — **新会话先读**
 - [doc/部署.md](doc/部署.md) — GitHub Pages 部署步骤 + Cloudflare Workers 历史
+- [doc/添加作品指南.md](doc/添加作品指南.md) — 加作品的字段 / 素材 / 约束 / PR 流程
 - [README.md](README.md) — 概览 / 访问统计 / 发布前必做
 - [.env.example](.env.example) — Umami 环境变量模板
 - [.dsh/skills/session-handoff/SKILL.md](.dsh/skills/session-handoff/SKILL.md) — 本项目收尾流程

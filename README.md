@@ -83,11 +83,14 @@ scripts/qa-shots.mjs
 doc/
   交接.md          # 当前状态、下一步、最近改动（新会话先读）
   部署.md          # GitHub Pages 部署步骤 + Cloudflare Workers 历史
+  添加作品指南.md   # 加作品的字段、素材、约束与 PR 流程
 .github/workflows/deploy.yml  # GitHub Pages 构建部署
 .dsh/skills/session-handoff/SKILL.md  # 项目专属收尾流程
 ```
 
 ## 怎么加一个新作品
+
+完整字段说明、素材要求、隐藏规则和约束见 [doc/添加作品指南.md](doc/添加作品指南.md)。最短流程：
 
 1. 在 `src/data/apps.ts` 的 `apps` 数组里加一条（照现有条目填：`name`、`tagline`、`description`、`tags`、`icon`、`screenshots`、`features`、`changelog`、`downloadUrl` 等，中英都要）。
 2. 素材放到 `public/apps/<slug>/`，路径用 `/apps/<slug>/...`。

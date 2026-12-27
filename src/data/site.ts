@@ -4,7 +4,7 @@ export const site = {
   /** 预览版：显示下载示例提示与策略占位提醒。正式发布前改成 false。 */
   preview: true,
   email: 'molinwu2023@163.com',
-  github: 'https://github.com/wamingmo',
+  github: 'https://github.com/wamingmo/sixtt-studio',
   /**
    * 访问统计（推荐 Umami Cloud 免费 Hobby 版）：
    * 在 https://cloud.umami.is 创建站点后，把 Website ID 填到下面，
