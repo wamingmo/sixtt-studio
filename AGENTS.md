@@ -1,7 +1,7 @@
 # SixTT Studio 展示站 · 项目上下文
 
 > 给 AI Agent 的速查表：先读本文件，再读 [doc/交接.md](doc/交接.md)；按文件地图看具体文件，不要通读全仓。
-> 最后更新：2026-12-27（预览版；已推 GitHub 私有仓库；托管改走 Cloudflare Workers，已部署到 https://vibe.sixtt.workers.dev，Access 待加；统计已预留 Umami，未启用）
+> 最后更新：2026-12-27（预览版；GitHub 私有仓库；托管改为 GitHub Pages 项目站点 https://wamingmo.github.io/sixtt-studio/：site/base 与 workflow 已配，本地构建通过，仓库待 public、Pages 待开启；统计已预留 Umami，未启用）
 
 ## 0. 事实纪律（硬性）
 
@@ -12,7 +12,7 @@
 
 ## 1. 一句话
 
-SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管从 Pages 改走 **Cloudflare Workers**（Workers Builds + Static Assets，2026-12-27）；已部署预览版到 `https://vibe.sixtt.workers.dev`（Access 待加）。
+SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（`site` / `base` 与 `.github/workflows/deploy.yml` 已配、本地 build 通过；待仓库改 public、Pages 开启）。
 
 ## 2. 常用命令
 
@@ -20,10 +20,10 @@ SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双
 
 ```bash
 npm install
-npm run dev        # 开发，4321
+npm run dev        # 开发，http://localhost:4321/sixtt-studio/
 npm run build      # 产物 dist/（已验证通过，15 页）
-npm run preview    # 预览 dist/
-npm run qa         # 整页截图 + 溢出 / 菜单 / 灯箱检查；需 preview 在 4321 + 本机 Edge
+npm run preview    # 预览 dist/，http://localhost:4321/sixtt-studio/
+npm run qa         # 整页截图 + 溢出 / 菜单 / 灯箱检查；需 preview 在 4321（SITE_URL 带 base）+ 本机 Edge
 ```
 
 DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启动 Edge 需要 full access。
@@ -44,7 +44,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `public/apps/` | 作品图标、截图、DIY 占位 SVG |
 | `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
 | `doc/交接.md` | 当前状态 / 下一步 / 最近改动（**新会话先读**） |
-| `doc/部署.md` | Cloudflare Workers 部署步骤 |
+| `doc/部署.md` | GitHub Pages 部署步骤 + Cloudflare Workers 历史 |
 | `README.md` | 面向人的概览、访问统计说明、发布前检查清单 |
 
 不要手改 `dist/`、`preview/`、`node_modules/`。
@@ -62,14 +62,14 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 ## 5. 用户的硬性要求（2026-12-26 起）
 
 - **不要自行部署、不要改 `preview: false`、不要把下载链接换成真地址**，除非用户明确要求发布。
-- 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.workers.dev` 链接外发（Worker 级 Access 一并覆盖 workers.dev 与预览，见部署文档 §4）。
-- 2026-12-27 14:06：用户无可用付款方式（无 Apple Pay / PayPal / 银行卡）→ Cloudflare Zero Trust Free 无法激活 → Worker 级 Access 暂停；用户决定改回 **GitHub Pages**（`github.io`，国内访问有用户手机实测/印象；待实施；需先确认仓库能否 public 与地址形态）。Cloudflare Worker 保留、workers.dev 仍 disabled。
+- 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.workers.dev` 链接外发（Worker 级 Access 一并覆盖 workers.dev 与预览；该方案已放弃，见部署文档 §3 历史）。
+- 2026-12-27 14:06：用户无可用付款方式（无 Apple Pay / PayPal / 银行卡）→ Cloudflare Zero Trust Free 无法激活 → Worker 级 Access 暂停；用户决定改回 **GitHub Pages**。14:12 已按用户要求配成项目站点 `https://wamingmo.github.io/sixtt-studio/`（`astro.config.mjs` 的 site/base + `.github/workflows/deploy.yml`），本地 build 通过；**仓库仍 private、Pages 未开启**（免费账号需 public）。博客在 `wamingmo.github.io` 根路径，本站是项目站点，两个仓库互不干扰。Cloudflare Worker 保留、workers.dev 仍 disabled。
 - 用户要正式发布 / 上线 / 关预览时，**先提醒并确认**：
   - 隐私政策 / 用户协议仍是占位页（`src/data/copy.ts` 的 `privacy` / `terms`）；按事实写：记账 App 强制登录、uniCloud 云同步、双人共享、头像 / 待办 / 评论图片上云、账号注销与数据删除、联系方式；
   - App 端缺账号注销 / 数据删除入口（`D:\jizhang-app\docs\变现讨论与计划.md` 2026-12-17 记录）；
   - 下载链接是示例 `https://example.com/downloads/jizhang-1.4.8.apk`；**jizhang 仓库是私有的**，GitHub Releases 需登录，公开下载不可用；不要上传 `.signing/` / keystore / 密码；
   - 核对版本（1.4.8 / 148 / 15,344,294 字节，文档记载待上传；线上文档记载 1.4.2）和截图（当前 4 张来自 12-12）；
-  - 检查 `astro.config.mjs` 的 `site` / `base`：Cloudflare Workers 默认根路径不需要改；若改用 GitHub Pages 项目仓库，设 `base: '/仓库名/'`；自定义域名按托管商配置；
+  - 检查 `astro.config.mjs` 的 `site` / `base`：当前为 GitHub Pages 项目站点（`site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`）；绑定自定义域名时 `site` 改域名、`base` 改回 `'/'`；
   - 英文文案是初稿，发布前用户自己过一遍；
   - 若启用 Umami：填好 Website ID，并把隐私政策占位页里“计划使用 Umami（无 Cookie）”改成实际说明。
 - 完整发布前清单在 [README.md](README.md) 的“发布前必做”。
@@ -90,20 +90,21 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 - `.phone` 的 `position: relative` 写在 hero 之后，会盖掉 hero 手机的 `position: absolute`；需要绝对定位时用 `.phone.xxx` 提高优先级（已踩过）。
 - 用 `msedge --headless --screenshot --window-size=390,...` 截手机尺寸会错位（窗口最小宽度）；用 `scripts/qa-shots.mjs` 的 CDP `Emulation.setDeviceMetricsOverride`。横向溢出以 `innerWidth === scrollWidth` 判断，不能只看截图。
-- `npm run qa` 需要 preview 在 `http://127.0.0.1:4321` 且本机有 Edge；在 DSH 沙箱里浏览器子进程会被拦，需要 full access。
+- `npm run qa` 需要 preview 在 `http://127.0.0.1:4321` 且本机有 Edge；现在站点 `base` 是 `/sixtt-studio/`，跑 QA 要设 `SITE_URL=http://127.0.0.1:4321/sixtt-studio`（脚本按 `SITE_URL + 站内路径` 访问；默认的 4321 根地址会 404）。在 DSH 沙箱里浏览器子进程会被拦，需要 full access。
+- GitHub Pages 免费账号只能从 **public** 仓库发布（私有仓库 Pages 要 GitHub Pro）；仓库 `wamingmo/sixtt-studio` 目前是 private，要开 Pages 必须先改 public（用户确认后方可，公开源码含 `doc/`、`AGENTS.md`）。用户站点 `wamingmo.github.io`（博客）与项目站点 `wamingmo.github.io/sixtt-studio/` 是两个仓库、两套 Pages 配置，互不干扰。
 - DSH 沙箱里 `npm install` 可能因缓存不在工作区失败；设置 `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'`。
 - DSH 沙箱里 `git push` 走 SSH 时，Git 自带的 msys `ssh.exe` 会报 `couldn't create signal pipe, Win32 error 5`；先设 `$env:GIT_SSH_COMMAND='C:/Windows/System32/OpenSSH/ssh.exe'` 再 push（Windows 自带 ssh 认证正常）。
-- Cloudflare 控制台（2026-12）新版没有 Pages 创建入口：Workers & Pages → Create application 只有 Workers 选项，官方文档的 “Continue to Pages” 链接在界面里看不到。项目已改走 Workers Builds + Static Assets，不要再在 Pages 入口上耗时间。
+- Cloudflare 控制台（2026-12）新版没有 Pages 创建入口：Workers & Pages → Create application 只有 Workers 选项，官方文档的 “Continue to Pages” 链接在界面里看不到。（这是当时改走 Workers 的原因；2026-12-27 14:12 已改回 GitHub Pages，不再走 Cloudflare Workers。）
 - Cloudflare Workers 级 Access（2026-12 界面）：没有单独的 “Access” 标签，选项在 Worker 的 **Security** 标签；账号未建 Zero Trust 组织时只显示 “Set up Zero Trust”，要先建组织和认证域名（Free）才会出现保护选项。别再把用户指去不存在的 Access 标签（已踩过）。
-- Cloudflare Zero Trust Free 激活要付款方式（2026-12-27 用户截图）：Activate Zero Trust Free 页要求 Apple Pay / PayPal / 银行卡（Due today $0/month）；没有这些就建不了 Zero Trust 组织，Worker 级 Access 也走不下去。用户无 Apple Pay / PayPal（待定是否用银行卡）。
+- Cloudflare Zero Trust Free 激活要付款方式（2026-12-27 用户截图）：Activate Zero Trust Free 页要求 Apple Pay / PayPal / 银行卡（Due today $0/month）；用户无 Apple Pay / PayPal / 可用银行卡 → 已放弃 Cloudflare Access/Workers，改回 GitHub Pages（2026-12-27 14:12）。
 
 ## 8. 验证
 
 | 方式 | 管什么 | 状态 |
 | --- | --- | --- |
-| `npm run build` | 静态构建 / 页面生成 | 2026-12-27 已验证通过，15 页 |
-| `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 2026-12-27 已通过（预览服务 + Edge）；本轮文档改动未重跑 |
-| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | 2026-12-27 首次部署成功（`vibe.sixtt.workers.dev`）；本机 DNS 解析到可疑 IP、请求超时，浏览器实测未通过；Access 未加 |
+| `npm run build` | 静态构建 / 页面生成 | 2026-12-27 已验证通过，15 页；改 GitHub Pages base `/sixtt-studio/` 后再次验证通过，产物链接均带 `/sixtt-studio/` 前缀 |
+| `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 2026-12-27 已通过（预览服务 + Edge）；本轮改 base 后未重跑（需 `SITE_URL` 带 base） |
+| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | GitHub Pages：未部署（仓库待 public、Pages 待开启）；此前 Workers 首次部署成功（`vibe.sixtt.workers.dev`）但本机 DNS 被污染/超时，且 workers.dev 之后显示 Disabled |
 | Umami 后台 | 页面访问 / `download-*` 点击 | 未验证；未启用 |
 
 项目没有单测 / CI（当前只有构建与 QA 脚本）。英文文案是 AI 初稿，非用户审校版。
@@ -111,7 +112,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 ## 9. 文档索引
 
 - [doc/交接.md](doc/交接.md) — **新会话先读**
-- [doc/部署.md](doc/部署.md) — Cloudflare Workers 部署步骤与注意（含 Access、workers.dev 子域名）
+- [doc/部署.md](doc/部署.md) — GitHub Pages 部署步骤 + Cloudflare Workers 历史
 - [README.md](README.md) — 概览 / 访问统计 / 发布前必做
 - [.env.example](.env.example) — Umami 环境变量模板
 - [.dsh/skills/session-handoff/SKILL.md](.dsh/skills/session-handoff/SKILL.md) — 本项目收尾流程
@@ -123,7 +124,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）→ 计划改回 GitHub Pages（2026-12-27 14:06 用户决定，待实施）** | Workers：Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；已部署预览版 `vibe.sixtt.workers.dev`，但 workers.dev 在控制台显示 Disabled、Access 未加（Zero Trust Free 激活需付款方式，用户没有）。GitHub Pages：仓库需 public（免费账号），地址形态待定（`wamingmo.github.io` 根路径 vs 项目路径） |
+| 托管 | **GitHub Pages 项目站点（2026-12-27 14:12 起；此前 Cloudflare Workers 已放弃）** | URL `https://wamingmo.github.io/sixtt-studio/`；仓库 `wamingmo/sixtt-studio`（需 public）；`astro.config.mjs` site/base 已配（`base: '/sixtt-studio/'`）；`.github/workflows/deploy.yml` 已加；待仓库 public + Pages Source 选 GitHub Actions。Cloudflare Worker `vibe`（`wrangler.jsonc`、`vibe.sixtt.workers.dev`）保留但未公开、Access 未加，建议日后删除/断开 |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |

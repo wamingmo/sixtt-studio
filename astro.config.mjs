@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// 发布到 GitHub Pages 时：
-// - 用户主页仓库（wamingmo.github.io）：base 保持 '/'
-// - 项目仓库（如 show-vibe-app）：设置 base: '/<仓库名>/'
+// 托管：GitHub Pages 项目站点（仓库 wamingmo/sixtt-studio，免费账号需 public）
+// 地址：https://wamingmo.github.io/sixtt-studio/
+// 以后绑定自定义域名时：改 site 为域名、base 改回 '/'。
 export default defineConfig({
-  // site: 'https://wamingmo.github.io',
-  // base: '/',
+  site: 'https://wamingmo.github.io',
+  base: '/sixtt-studio/',
 });

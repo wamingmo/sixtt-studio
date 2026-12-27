@@ -12,22 +12,22 @@
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管改用 **Cloudflare Workers**（2026-12-27 由 Pages 改选；Workers Builds + Static Assets）；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`，仓库里有 `wrangler.jsonc`（Worker 名 `vibe`，地址 `vibe.sixtt.workers.dev`）；先用免费 `*.workers.dev`，不买域名；已部署预览版（2026-12-27，Access 待加；本机 DNS 无法解析该域名到正常 IP，浏览器实测待确认）。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配，本地 build 通过；**仓库仍 private、Pages 未开启**，免费账号需改 public 才能发布）。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
 
 ```bash
 npm install
-npm run dev        # 开发：http://localhost:4321
+npm run dev        # 开发：http://localhost:4321/sixtt-studio/
 npm run build      # 产物在 dist/
-npm run preview    # 预览构建产物
+npm run preview    # 预览构建产物：http://localhost:4321/sixtt-studio/
 ```
 
 > 在这个工作区内安装依赖时，npm 缓存在外面可能没有写权限，可用：
 > `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'; npm install`
 
-可选：`npm run qa`（先让它跑在 `npm run preview` 的 4321 端口）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，并检查横向溢出、移动端菜单和截图灯箱。需要 Edge；本机没有会失败。
+可选：`npm run qa`（先让它跑在 `npm run preview` 的 4321 端口；站点 base 是 `/sixtt-studio/`，要带 `SITE_URL=http://127.0.0.1:4321/sixtt-studio`，PowerShell 下可写 `$env:SITE_URL='http://127.0.0.1:4321/sixtt-studio'; npm run qa`）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，并检查横向溢出、移动端菜单和截图灯箱。需要 Edge；本机没有会失败。
 
 ## 访问统计（Umami Cloud，推荐）
 
@@ -55,9 +55,9 @@ npm run preview    # 预览构建产物
 - 启用后，隐私政策占位页里“访问统计：计划使用 Umami（无 Cookie）”要按实际写清楚（记录内容、数据去向、联系方式）。
 - 国内访问 Umami 的脚本和后台是否稳定需要实测；脚本用了 `defer`，不会阻塞页面，但加载不到就收不到数据。
 
-## 托管（已定：Cloudflare Workers）
+## 托管（已定：GitHub Pages 项目站点）
 
-2026-12-27 用户选定改用 **Cloudflare Workers**（Workers Builds + Static Assets）：新版控制台没有 Pages 创建入口，官方也把新 Git 项目导向 Workers。站点是纯静态 Astro，`wrangler.jsonc` 把 assets 指向 `dist/`，不需要 adapter。先用免费 `*.workers.dev`（账号子域名 `sixtt`、Worker 名 `vibe`，即 `vibe.sixtt.workers.dev`），暂不买自定义域名；2026-12-27 已部署预览版（Access 待加）。完整步骤、Access 保护（先不公开）见 [doc/部署.md](doc/部署.md)。GitHub Pages 作为备选保留（纯静态、不能做服务端下载计数）。
+2026-12-27 14:12 起改用 **GitHub Pages 项目站点**：`https://wamingmo.github.io/sixtt-studio/`。博客在 `wamingmo.github.io` 根路径（用户站点仓库 `wamingmo.github.io`），本站是同一账号下的项目站点，两个仓库、两套 Pages 配置互不干扰。仓库需 public（免费账号）、Settings → Pages → Source 选 GitHub Actions；`.github/workflows/deploy.yml` 负责 Node 24 构建并部署 `dist/`。`astro.config.mjs` 已设 `site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`；以后买域名可给仓库加 Custom domain，并把 `base` 改回 `'/'`。完整步骤见 [doc/部署.md](doc/部署.md)。此前 Cloudflare Workers / Access 方案已放弃（Zero Trust Free 激活需付款方式，用户无；workers.dev 在本机 DNS 被污染/超时）。
 
 ## 项目结构
 
@@ -82,7 +82,8 @@ public/
 scripts/qa-shots.mjs
 doc/
   交接.md          # 当前状态、下一步、最近改动（新会话先读）
-  部署.md          # Cloudflare Workers 部署步骤
+  部署.md          # GitHub Pages 部署步骤 + Cloudflare Workers 历史
+.github/workflows/deploy.yml  # GitHub Pages 构建部署
 .dsh/skills/session-handoff/SKILL.md  # 项目专属收尾流程
 ```
 
@@ -106,11 +107,11 @@ doc/
 - [ ] 核对版本与截图：当前写的是 **1.4.8 / versionCode 148 / 15,344,294 字节**（2026-12-26 打的包，文档记载待上传；线上文档记载 1.4.2）。官网截图用的 4 张是 12-12 的，发版前最好重新拍一遍。
 - [ ] 把 `src/data/site.ts` 的 `preview` 改成 `false`（去掉预览提示与 `noindex`）。
 - [ ] 统计：如果要启用 Umami，先填好 Website ID（或 `PUBLIC_UMAMI_WEBSITE_ID`），并把隐私政策里“计划使用 Umami”的占位说法改成实际说明；不启用就把 Website ID 留空。**不要把 `download-*` 的点击次数说成下载完成量。**
-- [ ] 检查 `astro.config.mjs`：Cloudflare Workers 默认根路径不需要 `base`；如果改用 GitHub Pages 项目仓库，设置 `base: '/<仓库名>/'`（用户主页仓库保持 `/`）并保留 `.nojekyll`；自定义域名按托管商配置。
+- [ ] 检查 `astro.config.mjs`：当前是 GitHub Pages 项目站点（`site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`）；换自定义域名 / 托管时同步改 `site`、`base`（自定义域名用 `base: '/'`）并保留 `.nojekyll`。
 - [ ] 英文文案目前是照着中文写的初稿，发布前自己过一遍。
 - [ ] 捐赠 / 付费入口如果要上，别再把“还在准备中”的文案留着；不要在没有真实渠道时放收款码。
 - [ ] 与室友确认 DIY 卡片 Web 的署名与素材（现在用“622 出品”署名，介绍、图标、截图是占位）。
-- [ ] 托管改用 Cloudflare Workers（先用 `*.workers.dev`）；上线后实测中国大陆访问；需要时再绑自定义域名。
+- [ ] 托管改为 GitHub Pages 项目站点（仓库改 public、Settings → Pages → Source 选 GitHub Actions）；上线后实测中国大陆访问；需要时再绑自定义域名。
 
 ## 内容口径
 
@@ -126,6 +127,6 @@ doc/
 - 给记账 App 准备一段真实的“为什么做”，替掉目前只引用设计文档的写法（可选）。
 - 替换下载链接；决定 APK 托管方式。
 - 补齐隐私政策 / 用户协议；App 端补账号注销。
-- 按 [doc/部署.md](doc/部署.md) 部署到 Cloudflare Workers；确认统计服务选型（推荐 Umami Cloud）后再注册、填 Website ID，上线后实测一次页面访问和下载点击。
+- 按 [doc/部署.md](doc/部署.md) 开启 GitHub Pages（仓库改 public、Pages Source 选 GitHub Actions）；确认统计服务选型（推荐 Umami Cloud）后再注册、填 Website ID，上线后实测一次页面访问和下载点击。
 - 以后再把捐赠/付费入口接起来。
 - 按需加 `og:image`、hreflang、feed 等。
