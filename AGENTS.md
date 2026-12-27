@@ -63,6 +63,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 - **不要自行部署、不要改 `preview: false`、不要把下载链接换成真地址**，除非用户明确要求发布。
 - 2026-12-27：用户要求先不让别人看到效果 → GitHub 仓库用 private、部署后加 Cloudflare Access；完成 Access 保护前不要把 `*.workers.dev` 链接外发（Worker 级 Access 一并覆盖 workers.dev 与预览，见部署文档 §4）。
+- 2026-12-27 14:06：用户无可用付款方式（无 Apple Pay / PayPal / 银行卡）→ Cloudflare Zero Trust Free 无法激活 → Worker 级 Access 暂停；用户决定改回 **GitHub Pages**（`github.io`，国内访问有用户手机实测/印象；待实施；需先确认仓库能否 public 与地址形态）。Cloudflare Worker 保留、workers.dev 仍 disabled。
 - 用户要正式发布 / 上线 / 关预览时，**先提醒并确认**：
   - 隐私政策 / 用户协议仍是占位页（`src/data/copy.ts` 的 `privacy` / `terms`）；按事实写：记账 App 强制登录、uniCloud 云同步、双人共享、头像 / 待办 / 评论图片上云、账号注销与数据删除、联系方式；
   - App 端缺账号注销 / 数据删除入口（`D:\jizhang-app\docs\变现讨论与计划.md` 2026-12-17 记录）；
@@ -122,7 +123,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；先用免费 `*.workers.dev`（`vibe.sixtt.workers.dev`，账号子域名 `sixtt`）；部署后 Worker 级 Access；已部署预览版（2026-12-27），Access 待加 |
+| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）→ 计划改回 GitHub Pages（2026-12-27 14:06 用户决定，待实施）** | Workers：Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；已部署预览版 `vibe.sixtt.workers.dev`，但 workers.dev 在控制台显示 Disabled、Access 未加（Zero Trust Free 激活需付款方式，用户没有）。GitHub Pages：仓库需 public（免费账号），地址形态待定（`wamingmo.github.io` 根路径 vs 项目路径） |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |
