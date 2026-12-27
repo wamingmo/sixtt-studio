@@ -60,7 +60,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材待补，不要编。
 - **品牌 / 署名**：`SixTT Studio`（用户 2026-12-26 定）；“622 出品”用于作品署名。2026-12-27 用户要求文案里不要“宿舍”（显得像学生）：站内“宿舍 / Room 622”统一改成“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。
 - **GitHub 链接**：`src/data/site.ts` 的 `github` 指向项目仓库 `https://github.com/wamingmo/sixtt-studio`（导航 / 页脚 / 关于页共用，2026-12-27 从个人主页改来）。
-- **仓库内容边界**：本仓库只是展示页（Astro 代码 + 作品展示数据/图标/截图/封面），**不含任何作品源码，也不含 APK 本体**。App 用 `downloadUrl` 外链下载地址，Web 用 `downloadUrl` + `downloadLabel`（如“打开网页”）外链跳转；不做 iframe 嵌入。作品源码留在各自仓库/托管。
+- **仓库内容边界**：本仓库只是展示页（Astro 代码 + 作品展示数据/图标/截图/封面），**不含任何作品源码，也不含 APK 本体**。App 用 `downloadUrl` 外链下载地址，Web 用 `downloadUrl` + `downloadLabel`（如“打开网页”）外链跳转；不做 iframe 嵌入。作品源码留在各自仓库/托管。平台类型按真实写（Android / Web / Windows / Linux，`platform` 自由文本）；当前数据模型一个作品只有一个 `platform` 和一个 `downloadUrl`（多平台需拆条目或改代码）；Web 作品没有已部署的公开地址就只能用 `status: 'upcoming'` 占位。
 
 ## 5. 用户的硬性要求（2026-12-26 起）
 
