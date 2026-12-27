@@ -1,7 +1,7 @@
 # SixTT Studio 展示站 · 项目上下文
 
 > 给 AI Agent 的速查表：先读本文件，再读 [doc/交接.md](doc/交接.md)；按文件地图看具体文件，不要通读全仓。
-> 最后更新：2026-12-27（预览版；已推 GitHub 私有仓库；托管改走 Cloudflare Workers，已加 wrangler.jsonc；未部署；统计已预留 Umami，未启用）
+> 最后更新：2026-12-27（预览版；已推 GitHub 私有仓库；托管改走 Cloudflare Workers，已部署到 https://vibe.sixtt.workers.dev，Access 待加；统计已预留 Umami，未启用）
 
 ## 0. 事实纪律（硬性）
 
@@ -12,7 +12,7 @@
 
 ## 1. 一句话
 
-SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管从 Pages 改走 **Cloudflare Workers**（Workers Builds + Static Assets，2026-12-27）；未部署。
+SixTT Studio 是 622 宿舍的小作品展示站（Astro 7 纯静态、中英双语）：目前展示「记账」Android App 和室友的「DIY 卡片」Web。现在是**预览版**：`preview: true`、下载链接是 example、隐私 / 协议是占位页；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`；托管从 Pages 改走 **Cloudflare Workers**（Workers Builds + Static Assets，2026-12-27）；已部署预览版到 `https://vibe.sixtt.workers.dev`（Access 待加）。
 
 ## 2. 常用命令
 
@@ -100,7 +100,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | --- | --- | --- |
 | `npm run build` | 静态构建 / 页面生成 | 2026-12-27 已验证通过，15 页 |
 | `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 2026-12-27 已通过（预览服务 + Edge）；本轮文档改动未重跑 |
-| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | 未验证；尚未部署 |
+| 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | 2026-12-27 首次部署成功（`vibe.sixtt.workers.dev`）；本机 DNS 解析到可疑 IP、请求超时，浏览器实测未通过；Access 未加 |
 | Umami 后台 | 页面访问 / `download-*` 点击 | 未验证；未启用 |
 
 项目没有单测 / CI（当前只有构建与 QA 脚本）。英文文案是 AI 初稿，非用户审校版。
@@ -120,7 +120,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 领域 | 选择 | 备注 |
 | --- | --- | --- |
 | 框架 | Astro 7 静态站 | 已落地；纯静态、无后端 |
-| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；先用免费 `*.workers.dev`（目标 `vibe.sixtt.workers.dev`，账号子域名 `sixtt`）；部署后 Worker 级 Access；未部署 |
+| 托管 | **Cloudflare Workers（2026-12-27 由 Pages 改选）** | Workers Builds + Static Assets；`wrangler.jsonc`（name `vibe`、assets ./dist、404-page）；先用免费 `*.workers.dev`（`vibe.sixtt.workers.dev`，账号子域名 `sixtt`）；部署后 Worker 级 Access；已部署预览版（2026-12-27），Access 待加 |
 | 统计 | Umami Cloud Hobby（推荐，待确认） | 免费、无 Cookie、自定义事件；代码预留、未启用；用户还没注册，方案未最终拍板 |
 | 下载口径 | 按钮点击 | 用户选择；不代表真实下载完成 |
 | 品牌 | SixTT Studio / 622 出品 | 2026-12-26 定 |

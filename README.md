@@ -12,7 +12,7 @@
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管改用 **Cloudflare Workers**（2026-12-27 由 Pages 改选；Workers Builds + Static Assets）；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`，仓库里有 `wrangler.jsonc`（Worker 名 `vibe`，目标 `vibe.sixtt.workers.dev`）；先用免费 `*.workers.dev`，不买域名；尚未部署。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：托管改用 **Cloudflare Workers**（2026-12-27 由 Pages 改选；Workers Builds + Static Assets）；已推到 GitHub 私有仓库 `wamingmo/sixtt-studio`，仓库里有 `wrangler.jsonc`（Worker 名 `vibe`，地址 `vibe.sixtt.workers.dev`）；先用免费 `*.workers.dev`，不买域名；已部署预览版（2026-12-27，Access 待加；本机 DNS 无法解析该域名到正常 IP，浏览器实测待确认）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
@@ -57,7 +57,7 @@ npm run preview    # 预览构建产物
 
 ## 托管（已定：Cloudflare Workers）
 
-2026-12-27 用户选定改用 **Cloudflare Workers**（Workers Builds + Static Assets）：新版控制台没有 Pages 创建入口，官方也把新 Git 项目导向 Workers。站点是纯静态 Astro，`wrangler.jsonc` 把 assets 指向 `dist/`，不需要 adapter。先用免费 `*.workers.dev`（账号子域名 `sixtt`、Worker 名 `vibe`，得到 `vibe.sixtt.workers.dev`），暂不买自定义域名；尚未部署。完整步骤、Access 保护（先不公开）见 [doc/部署.md](doc/部署.md)。GitHub Pages 作为备选保留（纯静态、不能做服务端下载计数）。
+2026-12-27 用户选定改用 **Cloudflare Workers**（Workers Builds + Static Assets）：新版控制台没有 Pages 创建入口，官方也把新 Git 项目导向 Workers。站点是纯静态 Astro，`wrangler.jsonc` 把 assets 指向 `dist/`，不需要 adapter。先用免费 `*.workers.dev`（账号子域名 `sixtt`、Worker 名 `vibe`，即 `vibe.sixtt.workers.dev`），暂不买自定义域名；2026-12-27 已部署预览版（Access 待加）。完整步骤、Access 保护（先不公开）见 [doc/部署.md](doc/部署.md)。GitHub Pages 作为备选保留（纯静态、不能做服务端下载计数）。
 
 ## 项目结构
 
