@@ -1763,10 +1763,36 @@ html[lang='zh-CN'] .detail-title {
   background: currentColor;
 }
 
+.legal-updated {
+  margin: 0 0 22px;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .legal-card h2 {
   margin: 0 0 12px;
   font-size: 1.1rem;
   line-height: 1.4;
+}
+
+.legal-section + .legal-section {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.legal-section p {
+  color: var(--text-2);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.legal-section p + p,
+.legal-section p + .legal-list,
+.legal-section .legal-list + p {
+  margin-top: 10px;
 }
 
 .legal-list {

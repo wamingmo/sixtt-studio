@@ -1,7 +1,7 @@
 # SixTT Studio 展示站
 
 > **622 出品的小软件。** 这是 [SixTT Studio](/) 的作品展示页：记账 App + DIY 卡片 Web。  
-> 当前是**预览版**：UI 已搭好，下载链接是 `example`，隐私政策 / 用户协议还是占位页，尚未发布。
+> 当前是**预览版**：UI 已搭好，下载链接是 `example`，尚未关闭预览；站点隐私政策 / 用户协议已补为**站点版**（只覆盖网站自身，不含作品）。
 >
 > 项目文档：[AI 速查表](AGENTS.md) · [交接文档](doc/交接.md) · [部署步骤](doc/部署.md)
 
@@ -12,7 +12,7 @@
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管定 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配，本地 build 通过；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；仓库是否已改 public、首次部署是否成功待确认（本机无法访问 github））。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：托管为 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；**2026-12-27 实测站点已上线，HTTP 200，仍带预览提示与 noindex**；仓库页面可匿名访问，推测已 public，以 GitHub 后台为准）。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
@@ -52,7 +52,7 @@ npm run preview    # 预览构建产物：http://localhost:4321/sixtt-studio/
 
 - 这是**按钮点击次数**，不是下载完成次数或安装量；不要把它当作精确下载量对外展示。
 - Hobby 版不含 API access；当前只在后台看没问题，想在页面公开展示数字需要其他方案（Pro 或自建/平台 API）。
-- 启用后，隐私政策占位页里“访问统计：计划使用 Umami（无 Cookie）”要按实际写清楚（记录内容、数据去向、联系方式）。
+- 启用后，网站隐私政策里“访问统计”一节（目前写的是未启用）要改成实际说明（记录内容、数据去向、联系方式）。
 - 国内访问 Umami 的脚本和后台是否稳定需要实测；脚本用了 `defer`，不会阻塞页面，但加载不到就收不到数据。
 
 ## 托管（已定：GitHub Pages 项目站点）
@@ -103,18 +103,18 @@ doc/
 
 用户明确要求：**等他要正式发布（关预览 / 上线）的时候，先提醒他这些事**（2026-12-26 约定）。在做下面任何一步之前先和他确认，不要自行发布：
 
-- [ ] **隐私政策 / 用户协议还是占位页**（`src/views/Legal.astro`）。要按事实写：记账 App **必须登录**；账本、评论、图片存在 **uniCloud** 云端用于同步与双人共享；头像 / 待办配图 / 评论配图会上传；还要有**账号注销与数据删除方式**、联系方式。
+- [ ] **站点隐私政策 / 用户协议已补（2026-12-27），但只覆盖网站自身**（`src/data/copy.ts` 的 `privacy` / `terms`，`Legal.astro` 分节渲染）；访问统计写的是未启用、无 Cookie、GitHub Pages 托管日志、邮件联系、外部链接。**作品（记账 App 等）的隐私政策 / 用户协议仍由作品自己提供**：记账 App **必须登录**；账本、评论、图片存在 **uniCloud** 云端用于同步与双人共享；头像 / 待办配图 / 评论配图会上传；App 还需要**账号注销与数据删除方式**。本站不代管作品协议，App 详情页已不再链接本站隐私页。
 - [ ] **App 端目前缺账号注销 / 数据删除入口**（见 `D:\jizhang-app\docs\变现讨论与计划.md` 2026-12-17 的“商业化相关缺口”）。公开下载前补上，或至少把删除方式写清楚。
 - [ ] **下载链接现在是示例**：`src/data/apps.ts` 里是 `https://example.com/downloads/jizhang-1.4.8.apk`。要换成真实地址。
 - [ ] **jizhang 仓库目前是私有的**（`docs/发版.md` 末尾写着）。所以直接挂 GitHub Releases 的话，未授权用户下载不了；要么公开仓库，要么用别的公开托管。**不要把 `.signing/`、keystore、密码或带签名的产物传进仓库。**
 - [ ] 核对版本与截图：当前写的是 **1.4.8 / versionCode 148 / 15,344,294 字节**（2026-12-26 打的包，文档记载待上传；线上文档记载 1.4.2）。官网截图用的 4 张是 12-12 的，发版前最好重新拍一遍。
 - [ ] 把 `src/data/site.ts` 的 `preview` 改成 `false`（去掉预览提示与 `noindex`）。
-- [ ] 统计：如果要启用 Umami，先填好 Website ID（或 `PUBLIC_UMAMI_WEBSITE_ID`），并把隐私政策里“计划使用 Umami”的占位说法改成实际说明；不启用就把 Website ID 留空。**不要把 `download-*` 的点击次数说成下载完成量。**
+- [ ] 统计：如果要启用 Umami，先更新网站隐私政策里“访问统计”一节（当前写“本站目前没有启用访问统计”），再填好 Website ID（或 `PUBLIC_UMAMI_WEBSITE_ID`）；不启用就把 Website ID 留空。**不要把 `download-*` 的点击次数说成下载完成量。**
 - [ ] 检查 `astro.config.mjs`：当前是 GitHub Pages 项目站点（`site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`）；换自定义域名 / 托管时同步改 `site`、`base`（自定义域名用 `base: '/'`）并保留 `.nojekyll`。
 - [ ] 英文文案目前是照着中文写的初稿，发布前自己过一遍。
 - [ ] 捐赠 / 付费入口如果要上，别再把“还在准备中”的文案留着；不要在没有真实渠道时放收款码。
 - [ ] 与室友确认 DIY 卡片 Web 的署名与素材（现在用“622 出品”署名，介绍、图标、截图是占位）。
-- [ ] 托管改为 GitHub Pages 项目站点（仓库改 public、Settings → Pages → Source 选 GitHub Actions）；上线后实测中国大陆访问；需要时再绑自定义域名。
+- [ ] 实测中国大陆访问；站点已上线（`https://wamingmo.github.io/sixtt-studio/`，2026-12-27 实测 HTTP 200，仍带预览提示）；需要时再绑自定义域名。
 
 ## 内容口径
 
@@ -129,7 +129,7 @@ doc/
 - 等室友给 DIY 卡片的名字、介绍、截图、线上链接和授权。
 - 给记账 App 准备一段真实的“为什么做”，替掉目前只引用设计文档的写法（可选）。
 - 替换下载链接；决定 APK 托管方式。
-- 补齐隐私政策 / 用户协议；App 端补账号注销。
+- App 端补隐私政策 / 用户协议、账号注销（属于 App 仓库；本站只展示，不代管作品协议）。
 - 按 [doc/部署.md](doc/部署.md) 开启 GitHub Pages（仓库改 public、Pages Source 选 GitHub Actions）；确认统计服务选型（推荐 Umami Cloud）后再注册、填 Website ID，上线后实测一次页面访问和下载点击。
 - 以后再把捐赠/付费入口接起来。
 - 按需加 `og:image`、hreflang、feed 等。

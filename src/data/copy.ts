@@ -10,9 +10,9 @@ export const copy = {
       supportTitle: '支持 — SixTT Studio',
       supportDesc: '支持 SixTT Studio 的方式；捐赠与付费入口还在准备中。',
       privacyTitle: '隐私政策 — SixTT Studio',
-      privacyDesc: '隐私政策占位页。正式发布前会补全。',
+      privacyDesc: 'SixTT Studio 网站的隐私政策：访问本站时我们会接触哪些信息、怎么处理。',
       termsTitle: '用户协议 — SixTT Studio',
-      termsDesc: '用户协议占位页。正式发布前会补全。',
+      termsDesc: 'SixTT Studio 网站的使用约定：站内内容、作品链接与责任说明。',
       notFoundTitle: '页面走丢了 — SixTT Studio',
       notFoundDesc: '这个页面不存在，回首页看看吧。',
     },
@@ -33,7 +33,7 @@ export const copy = {
       works: '作品',
       comingSoon: '即将上线',
       backToWorks: '返回作品',
-      previewNote: '预览版：下载链接与政策页将在正式发布前更新。',
+      previewNote: '预览版：下载链接将在正式发布前更新。',
       copyright: '© 2026 SixTT Studio · 622 出品',
       footerSite: '站点',
       footerWorks: '作品',
@@ -104,31 +104,119 @@ export const copy = {
     privacy: {
       eyebrow: 'LEGAL',
       title: '隐私政策',
-      lead: '这一页还没写完。正式发布前会补全。',
-      badge: '占位页',
-      boxTitle: '正式版会补上这些',
-      items: [
-        'App 会收集哪些数据（账号、邮箱、账本内容、图片等）',
-        '数据存放在哪里，如何同步与共享',
-        '账号注销与数据删除方式',
-        '联系我们的方式',
-        '访问统计：计划使用 Umami（无 Cookie），只统计页面访问和下载按钮点击',
+      lead: '本站只做作品展示。这一页说明，访问本站时我们会接触哪些信息、以及怎么处理。',
+      badge: '本站政策',
+      updated: '最后更新：2026-12-27',
+      sections: [
+        {
+          heading: '一、适用范围',
+          paragraphs: [
+            '本政策只适用于 SixTT Studio 网站（含中文和英文页面）。本站目前是作品展示页：不提供账号注册、登录、评论或表单，也不在站内运行任何作品的功能。',
+            '本站由 SixTT Studio（个人开发者运营）维护。站内展示或链接的作品（例如记账 App、DIY 卡片 Web）有各自的隐私说明或协议，本政策不适用于这些作品。',
+          ],
+        },
+        {
+          heading: '二、本站不主动收集的信息',
+          items: [
+            '本站没有账号系统、留言板或订阅表单，不会要求你填写姓名、邮箱或手机号。',
+            '本站目前没有启用访问统计，也没有接入广告、评论或第三方追踪脚本。',
+            '本站不使用 Cookie，也不会为了追踪而向你的浏览器写入本地存储。',
+          ],
+        },
+        {
+          heading: '三、托管与访问日志',
+          paragraphs: [
+            '本站托管在 GitHub Pages（由 GitHub, Inc. 提供）。和大多数网站一样，托管方可能记录访问日志（例如 IP 地址、浏览器信息、访问时间），用于安全和运行。这部分由 GitHub 按其隐私声明处理，本站不保存这些日志。',
+          ],
+        },
+        {
+          heading: '四、你主动发来的邮件',
+          paragraphs: [
+            '如果你通过邮箱联系我们，我们会收到你的邮箱地址、邮件内容和你选择附带的附件，用来回复你、处理你的问题或建议。',
+            '这些邮件保存在我们的邮箱中（邮箱服务由网易 163 邮箱提供）。你可以随时发邮件要求我们删除相关邮件。不提供这些信息也不会影响你浏览本站。',
+          ],
+        },
+        {
+          heading: '五、外部链接',
+          paragraphs: [
+            '本站会链接到 GitHub、作品下载页或其他外部网页。点击后你将离开本站，那些页面的信息处理由相应的提供方按自己的隐私政策负责。',
+          ],
+        },
+        {
+          heading: '六、访问统计',
+          paragraphs: [
+            '本站目前没有启用访问统计。以后如果启用（例如无 Cookie 的 Umami），我们会先更新本页，说明会统计什么、用来做什么。',
+          ],
+        },
+        {
+          heading: '七、你的权利',
+          paragraphs: [
+            '你可以通过下方邮箱要求我们说明、更正或删除你通过邮件提供给我们的信息。我们会尽快处理。',
+          ],
+        },
+        {
+          heading: '八、政策更新',
+          paragraphs: [
+            '本政策更新后，会发布在本页并更新日期。',
+          ],
+        },
       ],
-      note: '这一页补完整之前，下载入口不会正式公开。',
+      note: '本页只适用于网站本身；站内作品（如记账 App）的隐私说明由作品自身提供。',
     },
     terms: {
       eyebrow: 'LEGAL',
       title: '用户协议',
-      lead: '这一页也还没写完。正式发布前会补全。',
-      badge: '占位页',
-      boxTitle: '正式版会补上这些',
-      items: [
-        '使用软件的权利与责任',
-        '付费、退款与售后（如果将来有）',
-        '账号与内容规范',
-        '免责与终止条款',
+      lead: '使用本站前，先看看这些约定。本站只做展示，作品自身的规则以作品为准。',
+      badge: '本站政策',
+      updated: '最后更新：2026-12-27',
+      sections: [
+        {
+          heading: '一、适用范围',
+          paragraphs: [
+            '本协议适用于你访问和使用 SixTT Studio 网站。本站是作品展示页，只提供作品介绍和外部链接，不提供作品本身的功能或服务。',
+            '站内作品（例如记账 App、DIY 卡片 Web）的使用规则、授权和隐私说明以作品自身提供的内容为准；本协议不替代它们。',
+          ],
+        },
+        {
+          heading: '二、站内内容',
+          paragraphs: [
+            '本站的文字、图片、界面设计和标识（包括 SixTT Studio、622 出品）归相应作者或工作室所有。除另有说明外，未经许可，请不要将它们用于商业用途或大规模转载。',
+            '站内作品介绍、版本记录和截图可能随开发更新，仅用于展示，不一定是最新状态。',
+          ],
+        },
+        {
+          heading: '三、使用规范',
+          items: [
+            '不要利用本站或其中的链接从事违法活动，或干扰、攻击本站及托管服务。',
+            '不要用自动化方式批量抓取站内内容，给本站或托管方造成不当负担。',
+          ],
+        },
+        {
+          heading: '四、外部链接与下载',
+          paragraphs: [
+            '本站可能提供通往外部页面或作品下载的链接。这些地址由相应作品或第三方提供，其可用性、安全性和内容不由本站保证。下载、安装或使用前，请自行判断，并查看对应的协议与隐私说明。',
+          ],
+        },
+        {
+          heading: '五、服务的可用性',
+          paragraphs: [
+            '本站按“现状”提供，可能因维护、托管服务或其他原因中断、调整或删除部分内容。我们会尽量维护，但不保证始终可用或没有错误。',
+          ],
+        },
+        {
+          heading: '六、责任限制',
+          paragraphs: [
+            '在法律允许的范围内，对于因使用或无法使用本站、或依赖站内信息与外部链接造成的损失，我们不承担责任。',
+          ],
+        },
+        {
+          heading: '七、协议更新',
+          paragraphs: [
+            '本协议可能更新，更新后会发布在本页并更新日期。如果你不同意更新后的内容，可以停止使用本站；继续使用视为接受更新后的协议。',
+          ],
+        },
       ],
-      note: '这一页补完整之前，下载入口不会正式公开。',
+      note: '本协议只适用于网站本身；作品自身的使用规则由作品提供。',
     },
     detail: {
       back: '返回作品',
@@ -144,7 +232,6 @@ export const copy = {
       featuresTitle: '能做什么',
       dataKicker: '数据',
       dataTitle: '数据与隐私',
-      privacyLink: '隐私政策（占位）',
       changelogKicker: '更新',
       changelogTitle: '最近的版本',
       upcomingKicker: '正在准备',
@@ -172,9 +259,9 @@ export const copy = {
       supportTitle: 'Support — SixTT Studio',
       supportDesc: 'Ways to support SixTT Studio. Tips and paid options are still on the way.',
       privacyTitle: 'Privacy Policy — SixTT Studio',
-      privacyDesc: 'Privacy policy placeholder. It will be completed before launch.',
+      privacyDesc: 'Privacy policy for the SixTT Studio website: what we do with information when you visit.',
       termsTitle: 'Terms of Use — SixTT Studio',
-      termsDesc: 'Terms of use placeholder. It will be completed before launch.',
+      termsDesc: 'Terms for using the SixTT Studio website: content, links to works and responsibility.',
       notFoundTitle: 'Page not found — SixTT Studio',
       notFoundDesc: 'This page does not exist. Head back home.',
     },
@@ -195,7 +282,7 @@ export const copy = {
       works: 'Works',
       comingSoon: 'Coming soon',
       backToWorks: 'Back to works',
-      previewNote: 'Preview: download links and policy pages will be updated before launch.',
+      previewNote: 'Preview: download links will be updated before launch.',
       copyright: '© 2026 SixTT Studio · Made in Studio 622',
       footerSite: 'Site',
       footerWorks: 'Works',
@@ -267,31 +354,119 @@ export const copy = {
     privacy: {
       eyebrow: 'LEGAL',
       title: 'Privacy Policy',
-      lead: "This page isn't finished yet. It will be completed before launch.",
-      badge: 'Placeholder',
-      boxTitle: 'The full version will cover',
-      items: [
-        'What the apps collect (account, email, ledger content, images, etc.)',
-        'Where data lives and how sync and sharing work',
-        'How to delete an account and its data',
-        'How to contact us',
-        'Analytics: we plan to use Umami (no cookies) for page views and download-button clicks',
+      lead: 'This site is a showcase. This page explains what information we come into contact with when you visit, and how we handle it.',
+      badge: 'Site policy',
+      updated: 'Last updated: 2026-12-27',
+      sections: [
+        {
+          heading: '1. Scope',
+          paragraphs: [
+            'This policy applies only to the SixTT Studio website (the Chinese and English pages). The site is currently a showcase: it has no sign-up, login, comments or forms, and no work runs inside the site.',
+            'The site is maintained by SixTT Studio (an independently run project). Works shown or linked here, such as the Jizhang app and the DIY Card web page, have their own privacy notices or terms; this policy does not apply to them.',
+          ],
+        },
+        {
+          heading: '2. What the site does not collect',
+          items: [
+            'The site has no account system, guestbook or mailing list, and does not ask you to enter your name, email address or phone number.',
+            'Analytics are currently disabled, and there are no ads, comments or third-party tracking scripts on the site.',
+            'The site does not use cookies and does not write tracking data to your browser storage.',
+          ],
+        },
+        {
+          heading: '3. Hosting and access logs',
+          paragraphs: [
+            'The site is hosted on GitHub Pages (provided by GitHub, Inc.). Like most websites, the host may record access logs (such as IP address, browser information and time of visit) for security and operation. GitHub handles that under its own privacy statement; we do not keep those logs.',
+          ],
+        },
+        {
+          heading: '4. Emails you send us',
+          paragraphs: [
+            'If you contact us by email, we receive your email address, the message content and any attachments you choose to include, in order to reply and handle your question or suggestion.',
+            'Those emails are stored in our mailbox (provided by NetEase 163 Mail). You can email us at any time to ask us to delete the related messages. Not providing this information will not affect your ability to browse the site.',
+          ],
+        },
+        {
+          heading: '5. External links',
+          paragraphs: [
+            'The site links to GitHub, download pages for works and other external pages. Once you click through, you leave this site; those pages handle information under their own privacy policies.',
+          ],
+        },
+        {
+          heading: '6. Analytics',
+          paragraphs: [
+            'The site currently has no analytics enabled. If we enable analytics later (for example, a cookieless tool such as Umami), we will update this page first to explain what is measured and why.',
+          ],
+        },
+        {
+          heading: '7. Your choices',
+          paragraphs: [
+            'You can use the email address below to ask us to explain, correct or delete information you sent us by email. We will handle your request as soon as we can.',
+          ],
+        },
+        {
+          heading: '8. Changes to this policy',
+          paragraphs: [
+            'When this policy changes, we will publish the update on this page and revise the date.',
+          ],
+        },
       ],
-      note: "We won't open the public download until this page is complete.",
+      note: 'This page covers the website only. Privacy notices for works (such as the Jizhang app) are provided by each work itself.',
     },
     terms: {
       eyebrow: 'LEGAL',
       title: 'Terms of Use',
-      lead: "This page isn't finished yet either. It will be completed before launch.",
-      badge: 'Placeholder',
-      boxTitle: 'The full version will cover',
-      items: [
-        'Rights and responsibilities when using the software',
-        'Payment, refunds and support (if they apply later)',
-        'Account and content rules',
-        'Limits of liability and termination',
+      lead: 'A few ground rules for using this site. The site is a showcase; works have their own terms.',
+      badge: 'Site policy',
+      updated: 'Last updated: 2026-12-27',
+      sections: [
+        {
+          heading: '1. Scope',
+          paragraphs: [
+            'These terms apply to your visit to and use of the SixTT Studio website. This is a showcase site: it provides introductions and external links, not the functionality or services of the works themselves.',
+            'Rules, licenses and privacy notices for works shown here (such as the Jizhang app and the DIY Card web page) are provided by each work; these terms do not replace them.',
+          ],
+        },
+        {
+          heading: '2. Content on this site',
+          paragraphs: [
+            'Text, images, interface design and marks on this site (including SixTT Studio and 622 出品) belong to the respective authors or studio. Unless stated otherwise, please do not use them commercially or republish them at scale without permission.',
+            'Descriptions, version notes and screenshots of works may change as development continues; they are for showcase purposes and may not reflect the latest state.',
+          ],
+        },
+        {
+          heading: '3. Using the site',
+          items: [
+            'Do not use the site or its links for unlawful activity, or interfere with or attack the site or its hosting service.',
+            'Do not scrape the site in bulk with automated tools in a way that places an undue burden on the site or its host.',
+          ],
+        },
+        {
+          heading: '4. External links and downloads',
+          paragraphs: [
+            'The site may link to external pages or downloads for works. Those addresses are provided by the works or third parties; we do not guarantee their availability, safety or content. Please evaluate them yourself and review the relevant terms and privacy notice before downloading, installing or using anything.',
+          ],
+        },
+        {
+          heading: '5. Availability',
+          paragraphs: [
+            'The site is provided “as is” and may be interrupted, changed or partly removed for maintenance, hosting reasons or otherwise. We try to keep it running, but do not guarantee that it will always be available or error-free.',
+          ],
+        },
+        {
+          heading: '6. Limitation of responsibility',
+          paragraphs: [
+            'To the extent permitted by law, we are not responsible for losses arising from the use of, or inability to use, the site, or from reliance on its content or external links.',
+          ],
+        },
+        {
+          heading: '7. Changes to these terms',
+          paragraphs: [
+            'These terms may change; updates will be published on this page with a revised date. If you do not agree with an update, you can stop using the site; continued use means you accept the updated terms.',
+          ],
+        },
       ],
-      note: "We won't open the public download until this page is complete.",
+      note: 'These terms cover the website only. Each work provides its own rules for use.',
     },
     detail: {
       back: 'Back to works',
@@ -307,7 +482,6 @@ export const copy = {
       featuresTitle: 'What it does',
       dataKicker: 'Data',
       dataTitle: 'Data & privacy',
-      privacyLink: 'Privacy policy (placeholder)',
       changelogKicker: 'Updates',
       changelogTitle: 'Recent versions',
       upcomingKicker: 'In the works',

@@ -6,7 +6,7 @@ import AppGallery from '../components/AppGallery.astro';
 import { getCopy } from '../data/copy';
 import { apps } from '../data/apps';
 import { site } from '../data/site';
-import { href, homePath, localePath } from '../lib/url';
+import { href, homePath } from '../lib/url';
 import type { Lang } from '../data/lang';
 
 interface Props {
@@ -24,7 +24,6 @@ if (!app) {
 
 const altPath = lang === 'zh' ? `/en/apps/${slug}/` : `/apps/${slug}/`;
 const worksHref = href(`${homePath(lang)}#works`);
-const privacyHref = href(localePath(lang, '/privacy/'));
 ---
 
 <BaseLayout lang={lang} title={`${app.name[lang]} — SixTT Studio`} description={app.description[lang]}>
@@ -173,9 +172,6 @@ const privacyHref = href(localePath(lang, '/privacy/'));
                 <div class="split-head">
                   <p class="kicker">{t.detail.dataKicker}</p>
                   <h2 class="section-title">{t.detail.dataTitle}</h2>
-                  <a class="text-link" href={privacyHref}>
-                    {t.detail.privacyLink} <span aria-hidden="true">→</span>
-                  </a>
                 </div>
                 <div class="info-card">
                   <p>{app.dataNote[lang]}</p>

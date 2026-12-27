@@ -1,7 +1,7 @@
 export const site = {
   name: 'SixTT Studio',
   year: 2026,
-  /** 预览版：显示下载示例提示与策略占位提醒。正式发布前改成 false。 */
+  /** 预览版：显示下载示例提示并给全站加 noindex。正式发布前改成 false。 */
   preview: true,
   email: 'molinwu2023@163.com',
   github: 'https://github.com/wamingmo/sixtt-studio',
