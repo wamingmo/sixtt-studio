@@ -86,7 +86,7 @@ public/
 scripts/qa-shots.mjs
 README.md / README.en.md  # Chinese / English README
 doc/
-  交接.md          # current status, next steps, recent changes (read first in a new session)
+  交接.md          # current status, next steps, this round's changes, latest validation (read first in a new session)
   部署.md          # GitHub Pages deployment steps + Cloudflare Workers history
   添加作品指南.md   # adding a work: fields, assets, constraints and PR flow
 .github/workflows/deploy.yml  # GitHub Pages build & deploy

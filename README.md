@@ -86,7 +86,7 @@ public/
 scripts/qa-shots.mjs
 README.md / README.en.md  # 中文 / 英文说明
 doc/
-  交接.md          # 当前状态、下一步、最近改动（新会话先读）
+  交接.md          # 当前状态、下一步、本轮改动、最近验证（新会话先读）
   部署.md          # GitHub Pages 部署步骤 + Cloudflare Workers 历史
   添加作品指南.md   # 加作品的字段、素材、约束与 PR 流程
 .github/workflows/deploy.yml  # GitHub Pages 构建部署
