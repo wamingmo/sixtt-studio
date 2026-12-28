@@ -1,33 +1,37 @@
+简体中文 | [English](README.en.md)
+
 # SixTT Studio 展示站
 
-> **622 出品的小软件。** 这是 [SixTT Studio](/) 的作品展示页：记账 App + DIY 卡片 Web。  
+> **622 出品的小软件。** 这是 [SixTT Studio](https://sixtt.cn/) 的作品展示页：记账 App + DIY 卡片 Web。  
 > 当前是**预览版**：UI 已搭好，下载链接是 `example`，尚未关闭预览；站点隐私政策 / 用户协议已补为**站点版**（只覆盖网站自身，不含作品）。
 >
-> 项目文档：[AI 速查表](AGENTS.md) · [交接文档](doc/交接.md) · [部署步骤](doc/部署.md)
+> 项目文档（中文）：[AI 速查表](AGENTS.md) · [交接文档](doc/交接.md) · [部署步骤](doc/部署.md)
 
-## 当前状态（2026-12-27）
+## 当前状态（2026-12-28）
 
 - **技术**：Astro 7.5.3 纯静态站（无 UI 框架、无后端、无数据库），手写 CSS；Node 24 下已验证（Astro 7 要求 Node ≥ 22.23.4）。
 - **页面**：首页、作品详情（记账 / DIY 卡片）、关于、支持、隐私政策、用户协议、404，全部中英双语。
 - **已接入**：记账 App 图标、4 张截图、功能、版本记录、数据说明。素材来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版）。
 - **还没接**：真实 APK 下载地址、DIY 卡片素材、捐赠/付费入口、在线 demo、表单或邮件订阅。
 - **统计**：已预留 Umami 接入（页面访问 + 下载按钮点击），当前未启用；等确定 Website ID 后再开。
-- **部署**：托管为 **GitHub Pages 项目站点** `https://wamingmo.github.io/sixtt-studio/`（仓库 `wamingmo/sixtt-studio`；`astro.config.mjs` 的 `site` / `base` 与 `.github/workflows/deploy.yml` 已配；**Pages Source 已选 GitHub Actions**（2026-12-27 14:18 用户截图）；**2026-12-27 实测站点已上线，HTTP 200，仍带预览提示与 noindex**；仓库已核实为 public（Actions API `private:false`））。此前试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
+- **部署**：**GitHub Pages + 自定义域名** `https://sixtt.cn/`（仓库 `wamingmo/sixtt-studio`，public；Settings → Pages 的 Source 为 GitHub Actions、Custom domain 为 `sixtt.cn`；`astro.config.mjs` 已设 `site: 'https://sixtt.cn'`、`base: '/'`；`.github/workflows/deploy.yml` 负责 Node 24 构建并部署 `dist/`）。**2026-12-28 实测线上**：`https://sixtt.cn/` HTTP 200，站内链接 / 资源为根路径；旧地址 `https://wamingmo.github.io/sixtt-studio/` 301 到 `sixtt.cn`，`www.sixtt.cn` 301 到 `sixtt.cn`；站点仍带预览提示与 `noindex`。HTTPS 证书已签发，Enforce HTTPS 尚未勾选（截至 2026-12-28）。历史：此前用 GitHub Pages 项目站点；试过 Cloudflare Workers / Access，因 Zero Trust Free 激活需付款方式放弃（Worker 仍在、workers.dev 显示 Disabled）。步骤见 [doc/部署.md](doc/部署.md)。
 - **发布闸门**：`src/data/site.ts` 里的 `preview: true` 会显示预览提示，并给全站加 `noindex, nofollow`。正式发布前再改成 `false`。
 
 ## 运行
 
 ```bash
 npm install
-npm run dev        # 开发：http://localhost:4321/sixtt-studio/
+npm run dev        # 开发：http://localhost:4321/
 npm run build      # 产物在 dist/
-npm run preview    # 预览构建产物：http://localhost:4321/sixtt-studio/
+npm run preview    # 预览构建产物：http://localhost:4321/
 ```
 
 > 在这个工作区内安装依赖时，npm 缓存在外面可能没有写权限，可用：
 > `$env:npm_config_cache='D:\ShowVibeAppPage\.npm-cache'; npm install`
 
-可选：`npm run qa`（先让它跑在 `npm run preview` 的 4321 端口；站点 base 是 `/sixtt-studio/`，要带 `SITE_URL=http://127.0.0.1:4321/sixtt-studio`，PowerShell 下可写 `$env:SITE_URL='http://127.0.0.1:4321/sixtt-studio'; npm run qa`）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，并检查横向溢出、移动端菜单和截图灯箱。需要 Edge；本机没有会失败。
+> 如果本机 `127.0.0.1:4321` 打不开，用 `localhost:4321`（Astro 7 preview 可能只监听 IPv6 `::1`）。
+
+可选：`npm run qa`（先让 `npm run preview` 跑在 4321 端口；站点 base 现在是 `/`，`SITE_URL` 用 `http://localhost:4321` 即可：`$env:SITE_URL='http://localhost:4321'; npm run qa`）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，并检查横向溢出、移动端菜单和截图灯箱。需要 Edge；本机没有会失败。
 
 ## 访问统计（Umami Cloud，推荐）
 
@@ -55,9 +59,9 @@ npm run preview    # 预览构建产物：http://localhost:4321/sixtt-studio/
 - 启用后，网站隐私政策里“访问统计”一节（目前写的是未启用）要改成实际说明（记录内容、数据去向、联系方式）。
 - 国内访问 Umami 的脚本和后台是否稳定需要实测；脚本用了 `defer`，不会阻塞页面，但加载不到就收不到数据。
 
-## 托管（已定：GitHub Pages 项目站点）
+## 托管（已定：GitHub Pages + 自定义域名 sixtt.cn）
 
-2026-12-27 14:12 起改用 **GitHub Pages 项目站点**：`https://wamingmo.github.io/sixtt-studio/`。博客在 `wamingmo.github.io` 根路径（用户站点仓库 `wamingmo.github.io`），本站是同一账号下的项目站点，两个仓库、两套 Pages 配置互不干扰。仓库需 public（免费账号）；Settings → Pages → Source 已选 GitHub Actions（14:18 用户截图）；`.github/workflows/deploy.yml` 负责 Node 24 构建并部署 `dist/`。`astro.config.mjs` 已设 `site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`；以后买域名可给仓库加 Custom domain，并把 `base` 改回 `'/'`。完整步骤见 [doc/部署.md](doc/部署.md)。此前 Cloudflare Workers / Access 方案已放弃（Zero Trust Free 激活需付款方式，用户无；workers.dev 在本机 DNS 被污染/超时）。
+当前托管在 **GitHub Pages**，绑定自定义域名 `https://sixtt.cn/`（仓库 `wamingmo/sixtt-studio`，public）。`.github/workflows/deploy.yml` 用 Node 24 构建并部署 `dist/`；`astro.config.mjs` 已设 `site: 'https://sixtt.cn'`、`base: '/'`。原来的 `https://wamingmo.github.io/sixtt-studio/` 会 301 跳转到 `sixtt.cn`（GitHub Pages 的自动行为，不能单独关掉）；博客仍在 `wamingmo.github.io` 根路径（另一个仓库），互不影响。域名 `sixtt.cn` 在阿里云注册（2026-12-27，到期 2027-12-27，实名认证成功）；DNS 为 `@` 的 4 条 A 记录指向 GitHub Pages IP、`www` 的 CNAME 指向 `wamingmo.github.io`。完整步骤与域名配置见 [doc/部署.md](doc/部署.md)。此前用过 GitHub Pages 项目站点；Cloudflare Workers / Access 因 Zero Trust Free 激活需付款方式已放弃（Worker 仍保留、workers.dev 显示 Disabled）。
 
 ## 项目结构
 
@@ -80,6 +84,7 @@ public/
   favicon.svg
   .nojekyll        # GitHub Pages 不跑 Jekyll
 scripts/qa-shots.mjs
+README.md / README.en.md  # 中文 / 英文说明
 doc/
   交接.md          # 当前状态、下一步、最近改动（新会话先读）
   部署.md          # GitHub Pages 部署步骤 + Cloudflare Workers 历史
@@ -110,11 +115,11 @@ doc/
 - [ ] 核对版本与截图：当前写的是 **1.4.8 / versionCode 148 / 15,344,294 字节**（2026-12-26 打的包，文档记载待上传；线上文档记载 1.4.2）。官网截图用的 4 张是 12-12 的，发版前最好重新拍一遍。
 - [ ] 把 `src/data/site.ts` 的 `preview` 改成 `false`（去掉预览提示与 `noindex`）。
 - [ ] 统计：如果要启用 Umami，先更新网站隐私政策里“访问统计”一节（当前写“本站目前没有启用访问统计”），再填好 Website ID（或 `PUBLIC_UMAMI_WEBSITE_ID`）；不启用就把 Website ID 留空。**不要把 `download-*` 的点击次数说成下载完成量。**
-- [ ] 检查 `astro.config.mjs`：当前是 GitHub Pages 项目站点（`site: 'https://wamingmo.github.io'`、`base: '/sixtt-studio/'`）；换自定义域名 / 托管时同步改 `site`、`base`（自定义域名用 `base: '/'`）并保留 `.nojekyll`。
+- [ ] 检查 `astro.config.mjs`：当前已绑定自定义域名（`site: 'https://sixtt.cn'`、`base: '/'`）；以后换域名 / 托管时同步改 `site`、`base` 并保留 `.nojekyll`。
 - [ ] 英文文案目前是照着中文写的初稿，发布前自己过一遍。
 - [ ] 捐赠 / 付费入口如果要上，别再把“还在准备中”的文案留着；不要在没有真实渠道时放收款码。
 - [ ] 与室友确认 DIY 卡片 Web 的署名与素材（现在用“622 出品”署名，介绍、图标、截图是占位）。
-- [ ] 实测中国大陆访问；站点已上线（`https://wamingmo.github.io/sixtt-studio/`，2026-12-27 实测 HTTP 200，仍带预览提示）；需要时再绑自定义域名。
+- [ ] 实测中国大陆访问；站点已上线（`https://sixtt.cn/`，2026-12-28 实测 HTTP 200，仍带预览提示与 `noindex`）；自定义域名已绑定。
 
 ## 内容口径
 
@@ -130,6 +135,8 @@ doc/
 - 给记账 App 准备一段真实的“为什么做”，替掉目前只引用设计文档的写法（可选）。
 - 替换下载链接；决定 APK 托管方式。
 - App 端补隐私政策 / 用户协议、账号注销（属于 App 仓库；本站只展示，不代管作品协议）。
-- 按 [doc/部署.md](doc/部署.md) 开启 GitHub Pages（仓库改 public、Pages Source 选 GitHub Actions）；确认统计服务选型（推荐 Umami Cloud）后再注册、填 Website ID，上线后实测一次页面访问和下载点击。
+- 在 GitHub Pages 设置里勾上 Enforce HTTPS（HTTPS 证书已签发；截至 2026-12-28 HTTP 仍可直接访问）。
+- 确认统计服务选型（推荐 Umami Cloud）后再注册、填 Website ID，上线后实测一次页面访问和下载点击。
+- 续费域名 `sixtt.cn`（2027-12-27 到期）。
 - 以后再把捐赠/付费入口接起来。
 - 按需加 `og:image`、hreflang、feed 等。
