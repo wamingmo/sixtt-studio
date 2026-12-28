@@ -3,14 +3,14 @@ English | [简体中文](README.md)
 # SixTT Studio Showcase
 
 > **Small software from Studio 622.** This is the showcase site for [SixTT Studio](https://sixtt.cn/): the Jizhang app + the DIY Cards web app.  
-> Currently a **preview**: the UI is in place, download links are `example`, and preview mode is still on; the site privacy policy / terms of use have been added in a **site-only version** (covering the website itself, not the works).
+> Currently a **preview**: the UI is in place, download links are `example`, and preview mode is still on; the site privacy policy / terms of use / copyright notice have been added in a **site-only version** (covering the website itself, not the works).
 >
 > Project docs (Chinese): [AI quick reference](AGENTS.md) · [handoff notes](doc/交接.md) · [deployment steps](doc/部署.md)
 
 ## Current status (2026-12-28)
 
 - **Tech**: Astro 7.5.3 static site (no UI framework, no backend, no database), hand-written CSS; verified on Node 24 (Astro 7 requires Node ≥ 22.23.4).
-- **Pages**: home, work detail pages (Jizhang / DIY Cards), about, support, privacy policy, terms of use, 404 — all bilingual (Chinese / English).
+- **Pages**: home, work detail pages (Jizhang / DIY Cards), about, support, privacy policy, terms of use, copyright, 404 — all bilingual (Chinese / English).
 - **Wired up**: Jizhang app icon, 4 screenshots, features, changelog and data notes. Assets come from `D:\jizhang-app` (README / DESIGN / docs/交接 / docs/发版).
 - **Not yet wired up**: a real APK download URL, DIY Cards assets, donation/payment entry, online demo, forms or email subscriptions.
 - **Analytics**: Umami integration is reserved (page views + download button clicks) but currently disabled; turn it on once the Website ID is decided.
@@ -95,7 +95,7 @@ doc/
 
 ## Adding a new work
 
-Full field reference, asset requirements, hidden rules and constraints are in [doc/添加作品指南.md](doc/添加作品指南.md) (in Chinese). Shortest path:
+Full field reference, asset requirements, hidden rules and constraints are in [doc/添加作品指南.md](doc/添加作品指南.md) (in Chinese). If you are using AI to add a work, hand [AGENTS.md](AGENTS.md) and that guide to the AI and tell it to read both first. Shortest path:
 
 1. Add an entry to the `apps` array in `src/data/apps.ts` (follow existing entries: `name`, `tagline`, `description`, `tags`, `icon`, `screenshots`, `features`, `changelog`, `downloadUrl`, etc.; both Chinese and English).
 2. Put assets under `public/apps/<slug>/` and use paths like `/apps/<slug>/...`.

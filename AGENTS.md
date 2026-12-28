@@ -4,6 +4,8 @@
 > 易变状态（线上、待办、本轮改动、最近验证）只在 [doc/交接.md](doc/交接.md)；新会话先读交接。
 > 最后更新：2026-12-28
 
+> **外部贡献者（包括用 AI 加作品的人）先看这里**：要加 / 改作品，先完整阅读 [doc/添加作品指南.md](doc/添加作品指南.md)，按指南和下面的边界动手；把本文件交给 AI 时，也明确要求它先读这份指南。
+
 ## 0. 事实纪律（硬性）
 
 - 涉及**线上 / 部署 / 版本 / 环境状态**时，文档只是记录，可能过期；引用要写明「已核实 / 文档记载 / 推测 / 待确认」。
@@ -11,6 +13,17 @@
 - 不写密钥、token、授权码；不碰 `D:\jizhang-app` 的 `.signing/`、keystore、密码。
 - 部署、删除、改品牌 / 署名等对外或不可逆操作前先提醒并确认（见第 5 节）；只读排查不受限。
 - 文档分工见第 9 节；同一事实只写一处，其他位置放链接；历史交给 git。
+
+## 0.1 参与者与权限边界（公共 / 站长区）
+
+| 区域 | 范围 | 谁能改 |
+| --- | --- | --- |
+| 公共贡献区 | `src/data/apps.ts` 里**自己作品**的条目；`public/apps/<slug>/` 里自己作品的素材 | 外部贡献者（含其 AI）；fork + PR，不改别人的作品 |
+| 站长维护区 | `src/data/site.ts`、`src/data/copy.ts`、`src/layouts/`、`src/components/`、`src/views/`、`src/pages/`、`src/styles/`、`astro.config.mjs`、`.github/`、`package.json`、`README*.md`、`AGENTS.md`、`doc/`、法律 / 版权声明、域名 / 部署 / 统计 / 品牌 / 署名 | 站长 wamingmo |
+| 作品版权 | 作品与素材的版权归各作者；站点只按授权展示；站点自身内容的使用规则见 `/copyright/` 版权声明页 | 作者保留版权；投稿 / 展示不改变归属 |
+| 个人 harness（不提交） | `.local/<handle>/`：个人 AI 规则、笔记、脚本；已 gitignore，不进仓库 | 每位开发者自己 |
+
+> 公共贡献区里的作品条目和素材**必须提交**，否则站点生成不出来；个人 harness 不进仓库，也不能替代项目共享约定（本文件 + 指南）。
 
 ## 1. 一句话
 
@@ -46,6 +59,8 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `public/apps/` | 作品图标、截图、DIY 占位 SVG |
 | `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
 
+> 除 `src/data/apps.ts`（只限自己的作品条目）和 `public/apps/<slug>/`（自己的素材）外，其余文件默认属于站长维护区，见第 0.1 节。
+
 不要手改 `dist/`、`preview/`、`node_modules/`。
 
 ## 4. 关键语义 / 硬约定
@@ -57,8 +72,9 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **路由**：中文在根路径、英文在 `/en/`；站内链接必须用 `href()`（`src/lib/url.ts`），语言切换由页面传 `altPath`。当前 `base: '/'`；以后改域名 / 子路径时同步改 `astro.config.mjs` 的 `site`、`base`。
 - **记账 App 事实**：来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版 / docs/变现讨论与计划）；强制登录 + uniCloud 云同步 + 双人共享；不是公开上架产品；官网用的图标 / 截图来自 App 仓库（见 README）。不编功能、版本、上架状态。
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材不要编（待补项见交接）。
-- **品牌 / 署名**：`SixTT Studio`；“622 出品”用于作品署名。站内不要用“宿舍 / Room 622”（用户要求，显学生气），统一“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。
-- **站点法律页范围**：`/privacy/`、`/terms/` 只写 SixTT Studio **网站自身**的隐私政策 / 用户协议（`copy.ts` 的 `privacy` / `terms`，`Legal.astro` 分节渲染）；不写任何 App / 作品的数据处理、账号注销等内容，也不代管作品协议。作品详情页的「数据与隐私」只做展示说明，不链接本站隐私页；作品自己的隐私 / 协议由作品负责。
+- **品牌 / 署名**：`SixTT Studio`；“622 出品”用于作品署名。站内不要用“宿舍 / Room 622”（用户要求，显学生气），统一“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。版权 / 页脚署名只用 `SixTT Studio`，**不写真实姓名**（用户 2026-12-28 确认）。
+- **站点法律页范围**：`/privacy/`、`/terms/`、`/copyright/` 只写 SixTT Studio **网站自身**的隐私政策 / 用户协议 / 版权声明（`copy.ts` 的 `privacy` / `terms` / `copyright`，`Legal.astro` 分节渲染）；不写任何 App / 作品的数据处理、账号注销等内容，也不代管作品协议。作品详情页的「数据与隐私」只做展示说明，不链接本站隐私页；作品自己的隐私 / 协议由作品负责。版权声明页由页脚版权区链接，中英路径 `/copyright/`、`/en/copyright/`。
+- **版权 / 许可**：站点内容保留所有权利的口径写在 `/copyright/`；页脚版权行与 `copy.ts` 的 `common.copyright` / `common.copyrightNotice` 同步。各作品和素材的版权归各作者，站点只按授权展示。仓库尚无 LICENSE，**不要自行添加开源许可证或改许可决定**（等用户定，见交接）。
 - **GitHub 链接**：`src/data/site.ts` 的 `github` 指向项目仓库 `https://github.com/wamingmo/sixtt-studio`（导航 / 页脚 / 关于页共用）。
 - **仓库内容边界**：本仓库只是展示页（Astro 代码 + 作品展示数据/图标/截图/封面），**不含任何作品源码，也不含 APK 本体**。App 用 `downloadUrl` 外链下载地址，Web 用 `downloadUrl` + `downloadLabel`（如“打开网页”）外链跳转；不做 iframe 嵌入。作品源码留在各自仓库/托管。平台类型按真实写（Android / Web / Windows / Linux，`platform` 自由文本）；当前数据模型一个作品只有一个 `platform` 和一个 `downloadUrl`（多平台需拆条目或改代码）；Web 作品没有已部署的公开地址就只能用 `status: 'upcoming'` 占位。
 
@@ -70,12 +86,13 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
   - 站点隐私政策 / 用户协议只覆盖网站自身；作品（记账 App 等）的协议 / 隐私由作品自己负责，本站不代管；
   - App 端的隐私政策 / 用户协议、账号注销 / 数据删除入口属于 `D:\jizhang-app`，不在本站范围；不要上传 `.signing/` / keystore / 密码；公开下载可行性按 README 清单核对；
   - 站点内容里不编功能、版本、上架状态；英文文案是 AI 初稿，发布前用户自己过一遍。
+- **不要自行添加或更换仓库 LICENSE / 开源许可证**；版权和许可口径的最终决定由用户做（当前未定，见交接）。
 
 ## 6. 常见改动入口
 
 | 想改什么 | 动哪里 |
 | --- | --- |
-| 加 / 改作品 | 先读 `doc/添加作品指南.md` → `src/data/apps.ts` 加条目 → 素材放 `public/apps/<slug>/` → `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
+| 加 / 改作品（外部贡献者 / AI） | **先完整读 [doc/添加作品指南.md](doc/添加作品指南.md)** → 只改自己作品的 `src/data/apps.ts` 条目 + `public/apps/<slug>/` 素材 → `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
 | 改界面文案（中英） | `src/data/copy.ts`（`zh` / `en` 同步） |
 | 改视觉 / 主题色 | `src/styles/global.css`（变量在 `:root`） |
 | 改首页 / 详情 / 关于 / 支持 | `src/views/*.astro`，路由在 `src/pages/` |
@@ -85,6 +102,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 ## 7. 已知坑（会复发的）
 
+- **同一文件不要在一个工具批次里并行 `edit`**：Windows 上并发 `ReplaceFileW` 会报 `cannot write ... EIO (Win32 1175)`，这不是工作区权限问题；同一路径串行改、不同文件可并行，失败后串行重试即可。DSH 的实现是“临时文件 + ReplaceFileW”，没有并发重试。
 - `.phone` 的 `position: relative` 写在 hero 之后，会盖掉 hero 手机的 `position: absolute`；需要绝对定位时用 `.phone.xxx` 提高优先级（已踩过）。
 - 用 `msedge --headless --screenshot --window-size=390,...` 截手机尺寸会错位（窗口最小宽度）；用 `scripts/qa-shots.mjs` 的 CDP `Emulation.setDeviceMetricsOverride`。横向溢出以 `innerWidth === scrollWidth` 判断，不能只看截图。
 - `npm run qa` 需要 preview 在 4321 且本机有 Edge；当前 `base` 是 `/`，`SITE_URL=http://localhost:4321` 即可（以后改回子路径要同步改）。**Astro 7 preview 可能只监听 IPv6 `::1`**：`127.0.0.1:4321` 可能被拒，QA 用 `localhost` / `[::1]`。在 DSH 沙箱里启动 Edge 需要 full access（workspace-write 下会报 `No Edge page target`）。
@@ -115,7 +133,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | [AGENTS.md](AGENTS.md) | 稳定上下文：项目一句话、命令、代码文件地图、硬约定、改动入口、会复发的坑、会话纪律 |
 | [doc/交接.md](doc/交接.md) | 易变状态：现在状态、下一步、本轮改动、最近验证（**新会话先读**） |
 | [doc/部署.md](doc/部署.md) | 部署步骤、域名 / GitHub Pages 配置、Cloudflare Workers 历史 |
-| [doc/添加作品指南.md](doc/添加作品指南.md) | 加作品的字段、素材、约束与 PR 流程 |
+| [doc/添加作品指南.md](doc/添加作品指南.md) | 加作品的字段、素材、约束与 PR 流程；**外部贡献者 / AI 的入口，AI 要先读这份** |
 | [README.md](README.md) / [README.en.md](README.en.md) | 面向人：概览、运行、统计、发布前必做（中英同构） |
 | [.env.example](.env.example) | Umami 环境变量模板 |
 | [.dsh/skills/session-handoff/SKILL.md](.dsh/skills/session-handoff/SKILL.md) | 本项目收尾 / 交接流程 |

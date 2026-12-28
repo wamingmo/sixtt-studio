@@ -8,14 +8,24 @@ import type { Lang } from '../data/lang';
 
 interface Props {
   lang: Lang;
-  kind: 'privacy' | 'terms';
+  kind: 'privacy' | 'terms' | 'copyright';
 }
 
 const { lang, kind } = Astro.props;
 const t = getCopy(lang);
-const page = kind === 'privacy' ? t.privacy : t.terms;
-const title = kind === 'privacy' ? t.meta.privacyTitle : t.meta.termsTitle;
-const description = kind === 'privacy' ? t.meta.privacyDesc : t.meta.termsDesc;
+const page = kind === 'privacy' ? t.privacy : kind === 'terms' ? t.terms : t.copyright;
+const title =
+  kind === 'privacy'
+    ? t.meta.privacyTitle
+    : kind === 'terms'
+      ? t.meta.termsTitle
+      : t.meta.copyrightTitle;
+const description =
+  kind === 'privacy'
+    ? t.meta.privacyDesc
+    : kind === 'terms'
+      ? t.meta.termsDesc
+      : t.meta.copyrightDesc;
 const altPath = lang === 'zh' ? `/en/${kind}/` : `/${kind}/`;
 ---
 

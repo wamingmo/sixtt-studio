@@ -17,6 +17,7 @@ const aboutHref = href(localePath(lang, '/about/'));
 const supportHref = href(localePath(lang, '/support/'));
 const privacyHref = href(localePath(lang, '/privacy/'));
 const termsHref = href(localePath(lang, '/terms/'));
+const copyrightHref = href(localePath(lang, '/copyright/'));
 ---
 
 <footer class="site-footer">
@@ -65,6 +66,7 @@ const termsHref = href(localePath(lang, '/terms/'));
     <div class="footer-bottom">
       <p>{t.common.copyright}</p>
       <div class="footer-bottom-links">
+        <a href={copyrightHref}>{t.common.copyrightNotice}</a>
         <a href={privacyHref}>{t.common.privacy}</a>
         <a href={termsHref}>{t.common.terms}</a>
       </div>

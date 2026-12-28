@@ -13,6 +13,8 @@ export const copy = {
       privacyDesc: 'SixTT Studio 网站的隐私政策：访问本站时我们会接触哪些信息、怎么处理。',
       termsTitle: '用户协议 — SixTT Studio',
       termsDesc: 'SixTT Studio 网站的使用约定：站内内容、作品链接与责任说明。',
+      copyrightTitle: '版权声明 — SixTT Studio',
+      copyrightDesc: 'SixTT Studio 网站内容的版权声明与使用规则。',
       notFoundTitle: '页面走丢了 — SixTT Studio',
       notFoundDesc: '这个页面不存在，回首页看看吧。',
     },
@@ -34,12 +36,13 @@ export const copy = {
       comingSoon: '即将上线',
       backToWorks: '返回作品',
       previewNote: '预览版：下载链接将在正式发布前更新。',
-      copyright: '© 2026 SixTT Studio · 622 出品',
+      copyright: '© 2026 SixTT Studio · 622 出品 · 保留所有权利',
       footerSite: '站点',
       footerWorks: '作品',
       footerContact: '联系',
       privacy: '隐私政策',
       terms: '用户协议',
+      copyrightNotice: '版权声明',
       email: '邮箱',
       github: 'GitHub',
     },
@@ -168,7 +171,7 @@ export const copy = {
       title: '用户协议',
       lead: '使用本站前，先看看这些约定。本站只做展示，作品自身的规则以作品为准。',
       badge: '本站政策',
-      updated: '最后更新：2026-12-27',
+      updated: '最后更新：2026-12-28',
       sections: [
         {
           heading: '一、适用范围',
@@ -180,7 +183,7 @@ export const copy = {
         {
           heading: '二、站内内容',
           paragraphs: [
-            '本站的文字、图片、界面设计和标识（包括 SixTT Studio、622 出品）归相应作者或工作室所有。除另有说明外，未经许可，请不要将它们用于商业用途或大规模转载。',
+            '本站的文字、图片、界面设计和标识（包括 SixTT Studio、622 出品）归相应作者或工作室所有。除另有说明外，保留所有权利；未经许可，请不要复制、转载、修改或用于商业用途。完整说明见本站《版权声明》。',
             '站内作品介绍、版本记录和截图可能随开发更新，仅用于展示，不一定是最新状态。',
           ],
         },
@@ -217,6 +220,54 @@ export const copy = {
         },
       ],
       note: '本协议只适用于网站本身；作品自身的使用规则由作品提供。',
+    },
+    copyright: {
+      eyebrow: 'LEGAL',
+      title: '版权声明',
+      lead: '本站的页面、文字、设计和素材，除非另有说明，由 SixTT Studio 创作和整理；站内作品和第三方内容归各自作者。',
+      badge: '本站声明',
+      updated: '最后更新：2026-12-28',
+      sections: [
+        {
+          heading: '一、适用范围',
+          paragraphs: [
+            '本声明适用于 SixTT Studio 网站（sixtt.cn，含中文和英文页面）的页面设计、界面样式、文字内容、图标、截图、标识、展示站代码以及内容的整体编排。除另有说明外，这些内容的著作权由 SixTT Studio 或其相应作者保留。',
+            '站内展示的作品（例如记账 App、DIY 卡片 Web）的源码、名称、图标、截图等，版权归各作品作者所有；作品的使用规则以作品自身提供的协议为准，本声明不改变这些规则。',
+            '本站使用的第三方开源软件（例如 Astro 及其依赖）按其各自的开源许可证提供，不受本声明影响。',
+          ],
+        },
+        {
+          heading: '二、你可以做什么',
+          items: [
+            '正常浏览本站，并把本站链接分享给他人。',
+            '为非商业目的引用本站的少量文字或截图，注明来源“SixTT Studio”并附上原文链接。',
+            '其他使用方式（转载、较多引用、修改、商业使用等）请先发邮件取得书面许可。',
+          ],
+        },
+        {
+          heading: '三、未经许可请不要',
+          items: [
+            '复制、转载、镜像或批量抓取本站内容。',
+            '把本站的页面设计、文案、图标、截图或代码用于你自己的网站、产品、作品集或商业用途。',
+            '删除、遮挡或修改本站的署名、水印和版权标识。',
+            '将本站内容用于训练、微调 AI 模型或作为类似用途的素材。',
+          ],
+        },
+        {
+          heading: '四、作品与第三方内容',
+          paragraphs: [
+            '本站只展示作品，不改变作品本身的版权归属。若你是作品作者或权利人，认为本站展示的内容不当或需要调整，请发邮件联系我们，我们会核实并处理。',
+            '第三方内容的权利归其各自权利人所有；引用之处若标注了来源，请同时遵守原权利人的要求。',
+          ],
+        },
+        {
+          heading: '五、许可与联系',
+          paragraphs: [
+            '需要转载、引用、合作或其他授权，请发邮件说明用途和范围；获得书面许可前，本声明中的限制仍然适用。',
+          ],
+        },
+      ],
+      note: '本声明只针对 SixTT Studio 网站本身。站内作品和第三方内容各有自己的版权与许可，以对应作者或项目提供的为准。',
     },
     detail: {
       back: '返回作品',
@@ -262,6 +313,8 @@ export const copy = {
       privacyDesc: 'Privacy policy for the SixTT Studio website: what we do with information when you visit.',
       termsTitle: 'Terms of Use — SixTT Studio',
       termsDesc: 'Terms for using the SixTT Studio website: content, links to works and responsibility.',
+      copyrightTitle: 'Copyright — SixTT Studio',
+      copyrightDesc: 'Copyright notice and usage rules for content on the SixTT Studio website.',
       notFoundTitle: 'Page not found — SixTT Studio',
       notFoundDesc: 'This page does not exist. Head back home.',
     },
@@ -283,12 +336,13 @@ export const copy = {
       comingSoon: 'Coming soon',
       backToWorks: 'Back to works',
       previewNote: 'Preview: download links will be updated before launch.',
-      copyright: '© 2026 SixTT Studio · Made in Studio 622',
+      copyright: '© 2026 SixTT Studio · Made in Studio 622 · All rights reserved',
       footerSite: 'Site',
       footerWorks: 'Works',
       footerContact: 'Contact',
       privacy: 'Privacy',
       terms: 'Terms',
+      copyrightNotice: 'Copyright',
       email: 'Email',
       github: 'GitHub',
     },
@@ -418,7 +472,7 @@ export const copy = {
       title: 'Terms of Use',
       lead: 'A few ground rules for using this site. The site is a showcase; works have their own terms.',
       badge: 'Site policy',
-      updated: 'Last updated: 2026-12-27',
+      updated: 'Last updated: 2026-12-28',
       sections: [
         {
           heading: '1. Scope',
@@ -430,7 +484,7 @@ export const copy = {
         {
           heading: '2. Content on this site',
           paragraphs: [
-            'Text, images, interface design and marks on this site (including SixTT Studio and 622 出品) belong to the respective authors or studio. Unless stated otherwise, please do not use them commercially or republish them at scale without permission.',
+            'Text, images, interface design and marks on this site (including SixTT Studio and 622 出品) belong to the respective authors or studio. Unless stated otherwise, all rights are reserved; please do not copy, republish, modify or use them commercially without permission. See the Copyright page for details.',
             'Descriptions, version notes and screenshots of works may change as development continues; they are for showcase purposes and may not reflect the latest state.',
           ],
         },
@@ -467,6 +521,54 @@ export const copy = {
         },
       ],
       note: 'These terms cover the website only. Each work provides its own rules for use.',
+    },
+    copyright: {
+      eyebrow: 'LEGAL',
+      title: 'Copyright',
+      lead: 'Unless stated otherwise, the pages, text, design and assets on this site are created and arranged by SixTT Studio; works and third-party content belong to their respective authors.',
+      badge: 'Site notice',
+      updated: 'Last updated: 2026-12-28',
+      sections: [
+        {
+          heading: '1. What this covers',
+          paragraphs: [
+            'This notice covers the SixTT Studio website (sixtt.cn, Chinese and English pages): page design, interface styling, text, icons, screenshots, marks, the showcase site code and the overall arrangement of the content. Unless stated otherwise, copyright in these materials is reserved by SixTT Studio or the respective authors.',
+            'Works shown on the site (such as the Jizhang app and the DIY Card web page) — their source code, names, icons and screenshots — belong to their respective authors. The terms for using a work are set by that work, and this notice does not change them.',
+            'Third-party open-source software used by the site (such as Astro and its dependencies) is provided under its own open-source licenses and is not affected by this notice.',
+          ],
+        },
+        {
+          heading: '2. What you may do',
+          items: [
+            'Browse the site and share links to it.',
+            'Quote a small amount of text or a screenshot for non-commercial purposes, with credit to “SixTT Studio” and a link back to the original page.',
+            'For anything else — republishing, larger quotations, modifications, commercial use — please email us for written permission first.',
+          ],
+        },
+        {
+          heading: '3. Without permission, please do not',
+          items: [
+            'Copy, republish, mirror or bulk-scrape content from this site.',
+            'Use the site’s design, copy, icons, screenshots or code in your own website, product, portfolio or for commercial purposes.',
+            'Remove, cover or alter the site’s credits, watermarks or copyright notices.',
+            'Use the site’s content to train or fine-tune AI models, or as material for similar purposes.',
+          ],
+        },
+        {
+          heading: '4. Works and third-party content',
+          paragraphs: [
+            'The site only showcases works; it does not change who owns them. If you are an author or rights holder and believe something shown here should be corrected or removed, email us and we will look into it.',
+            'Third-party content belongs to its respective rights holders. Where a source is noted, please also follow the original rights holder’s requirements.',
+          ],
+        },
+        {
+          heading: '5. Permissions and contact',
+          paragraphs: [
+            'To republish, quote, collaborate or request any other permission, email us with the purpose and scope. Until written permission is granted, the limits in this notice still apply.',
+          ],
+        },
+      ],
+      note: 'This notice covers the SixTT Studio website itself. Works and third-party content have their own copyright and licenses, set by their respective authors or projects.',
     },
     detail: {
       back: 'Back to works',
