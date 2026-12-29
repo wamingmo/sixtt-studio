@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { getCopy } from '../data/copy';
 import { apps } from '../data/apps';
 import { site } from '../data/site';
-import { href, homePath, localePath } from '../lib/url';
+import { href, localePath } from '../lib/url';
 import type { Lang } from '../data/lang';
 
 interface Props {
@@ -15,7 +15,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = getCopy(lang);
 const altPath = lang === 'zh' ? '/en/about/' : '/about/';
-const worksHref = href(`${homePath(lang)}#works`);
 const appHref = (slug: string) => href(localePath(lang, `/apps/${slug}/`));
 ---
 
