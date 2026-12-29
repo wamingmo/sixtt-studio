@@ -18,6 +18,25 @@ const aboutHref = href(localePath(lang, '/about/'));
 const supportHref = href(localePath(lang, '/support/'));
 const appHref = (slug: string) => href(localePath(lang, `/apps/${slug}/`));
 
+const cardLinks = apps.map((app) => {
+  if (app.slug === 'diy-card') {
+    return {
+      app,
+      url: 'https://wjyms-888.github.io/ShuangCard/',
+      meta: 'Web · ShuangCard',
+      label: lang === 'zh' ? '打开 ShuangCard' : 'Open ShuangCard',
+      comingSoon: false,
+    };
+  }
+  return {
+    app,
+    url: appHref(app.slug),
+    meta: app.meta[lang],
+    label: app.status === 'live' ? t.home.cardView : t.home.cardSoonCta,
+    comingSoon: app.status === 'upcoming',
+  };
+});
+
 const featured = apps.find((app) => app.status === 'live') ?? apps[0]!;
 const heroMain = featured.screenshots[0]?.src ?? featured.icon;
 const heroSide = featured.screenshots[2]?.src;
@@ -75,10 +94,10 @@ const heroSide = featured.screenshots[2]?.src;
         </div>
 
         <div class="works-grid">
-          {apps.map((app) => (
+          {cardLinks.map(({ app, url, meta, label, comingSoon }) => (
             <a
               class="work-card"
-              href={appHref(app.slug)}
+              href={url}
               style={`--accent: ${app.accent}; --accent-soft: ${app.accentSoft};`}
             >
               <div class="work-head">
@@ -87,9 +106,9 @@ const heroSide = featured.screenshots[2]?.src;
                 </span>
                 <div>
                   <h3 class="work-name">{app.name[lang]}</h3>
-                  <p class="work-meta">{app.meta[lang]}</p>
+                  <p class="work-meta">{meta}</p>
                 </div>
-                {app.status === 'upcoming' && <span class="work-badge">{t.common.comingSoon}</span>}
+                {comingSoon && <span class="work-badge">{t.common.comingSoon}</span>}
               </div>
 
               <p class="work-tagline">{app.tagline[lang]}</p>
@@ -100,7 +119,7 @@ const heroSide = featured.screenshots[2]?.src;
               </ul>
 
               <span class="work-cta">
-                {app.status === 'live' ? t.home.cardView : t.home.cardSoonCta}
+                {label}
                 <span class="arrow" aria-hidden="true">→</span>
               </span>
 
