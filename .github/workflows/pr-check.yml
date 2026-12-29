@@ -1,0 +1,57 @@
+name: PR Check
+
+# 外部投稿 PR 的建议性检查（不阻止合并）：
+# - 检查失败只显示红色状态，PR 仍可合并（本工作流默认不是 required check）
+# - 维护者给 PR 加 `checks-override` 标签会跳过全部检查，本次检查直接通过
+# - 本工作流不部署；线上部署只由 main 上的 deploy.yml 触发
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Override requested
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        run: echo "::notice::PR 带有 checks-override 标签，本次检查由维护者放行（跳过）。"
+
+      - name: Checkout
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        run: npm ci
+
+      - name: Build
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        run: npm run build
+
+      - name: Type check
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        run: npm run check
+
+      - name: Content & PR scope validation
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'checks-override') }}
+        run: npm run validate
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
