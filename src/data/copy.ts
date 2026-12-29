@@ -79,6 +79,7 @@ export const copy = {
         'SixTT Studio 来自 622 工作室。我们把平时用得上的小工具做出来，顺手放到这里。',
         '名字很简单：6 和 22，读起来就是 SixTT。',
         '网站和大部分作品由 wamingmo 维护；室友的 DIY 卡片也在陆续搬进来。',
+        '也欢迎把作品放上来：作品版权归作者，本站只做展示；想投稿可以发邮件，或在 GitHub 上提 PR。',
       ],
       worksKicker: '目前的作品',
       worksTitle: '两件，都来自 622。',
@@ -256,6 +257,7 @@ export const copy = {
         {
           heading: '四、作品与第三方内容',
           paragraphs: [
+            '本站欢迎作者投稿展示自己的作品；投稿 / 展示不改变版权归属，作品的使用规则以作者提供的协议为准。',
             '本站只展示作品，不改变作品本身的版权归属。若你是作品作者或权利人，认为本站展示的内容不当或需要调整，请发邮件联系我们，我们会核实并处理。',
             '第三方内容的权利归其各自权利人所有；引用之处若标注了来源，请同时遵守原权利人的要求。',
           ],
@@ -380,6 +382,7 @@ export const copy = {
         'SixTT Studio started in Studio 622. We make small tools we use ourselves, then leave them here for you.',
         'The name is simple: six, and twenty-two — SixTT.',
         "The site and most of the work are maintained by wamingmo; a roommate's DIY card web app is moving in too.",
+        "We're also happy to show work from other people: the work stays yours, and the site only displays it. To submit a work, email us or open a PR on GitHub.",
       ],
       worksKicker: 'Currently',
       worksTitle: 'Two things, both from 622.',
@@ -557,6 +560,7 @@ export const copy = {
         {
           heading: '4. Works and third-party content',
           paragraphs: [
+            'We welcome authors to submit their works for display; submitting or displaying a work does not change who owns it, and the rules for using it are set by the author’s own agreement.',
             'The site only showcases works; it does not change who owns them. If you are an author or rights holder and believe something shown here should be corrected or removed, email us and we will look into it.',
             'Third-party content belongs to its respective rights holders. Where a source is noted, please also follow the original rights holder’s requirements.',
           ],

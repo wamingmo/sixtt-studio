@@ -2,7 +2,7 @@
 
 > 给 AI Agent 的速查表：只放稳定信息（项目、命令、文件地图、硬约定、改动入口、会复发的坑、会话纪律）。
 > 易变状态（线上、待办、本轮改动、最近验证）只在 [doc/交接.md](doc/交接.md)；新会话先读交接。
-> 最后更新：2026-12-28
+> 最后更新：2026-12-29
 
 > **外部贡献者（包括用 AI 加作品的人）先看这里**：要加 / 改作品，先完整阅读 [doc/添加作品指南.md](doc/添加作品指南.md)，按指南和下面的边界动手；把本文件交给 AI 时，也明确要求它先读这份指南。
 
@@ -18,7 +18,7 @@
 
 | 区域 | 范围 | 谁能改 |
 | --- | --- | --- |
-| 公共贡献区 | `src/data/apps.ts` 里**自己作品**的条目；`public/apps/<slug>/` 里自己作品的素材 | 外部贡献者（含其 AI）；fork + PR，不改别人的作品 |
+| 公共贡献区 | `src/data/apps.ts` 里**自己作品**的条目；`public/apps/<slug>/` 里自己作品的素材；`works/<slug>/` 里自己作品的源码（可选，见添加作品指南） | 外部贡献者（含其 AI）；fork + PR，不改别人的作品 |
 | 站长维护区 | `src/data/site.ts`、`src/data/copy.ts`、`src/layouts/`、`src/components/`、`src/views/`、`src/pages/`、`src/styles/`、`astro.config.mjs`、`.github/`、`package.json`、`README*.md`、`AGENTS.md`、`doc/`、法律 / 版权声明、域名 / 部署 / 统计 / 品牌 / 署名 | 站长 wamingmo |
 | 作品版权 | 作品与素材的版权归各作者；站点只按授权展示；站点自身内容的使用规则见 `/copyright/` 版权声明页 | 作者保留版权；投稿 / 展示不改变归属 |
 | 个人 harness（不提交） | `.local/<handle>/`：个人 AI 规则、笔记、脚本；已 gitignore，不进仓库 | 每位开发者自己 |
@@ -57,9 +57,10 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `src/lib/url.ts` | `href()` 拼 base；`localePath()` 生成中英路径 |
 | `src/styles/global.css` | 设计变量 + 全部样式（暖白 / 珊瑚橙） |
 | `public/apps/` | 作品图标、截图、DIY 占位 SVG |
+| `works/` | 可选：作品源码，按作品分 `works/<slug>/`（作者坚持放本站仓库时）；见 [doc/添加作品指南.md](doc/添加作品指南.md) 2.1 |
 | `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
 
-> 除 `src/data/apps.ts`（只限自己的作品条目）和 `public/apps/<slug>/`（自己的素材）外，其余文件默认属于站长维护区，见第 0.1 节。
+> 除 `src/data/apps.ts`（只限自己的作品条目）、`public/apps/<slug>/`（自己的素材）和 `works/<slug>/`（自己的源码，可选）外，其余文件默认属于站长维护区，见第 0.1 节。
 
 不要手改 `dist/`、`preview/`、`node_modules/`。
 
@@ -74,9 +75,9 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材不要编（待补项见交接）。
 - **品牌 / 署名**：`SixTT Studio`；“622 出品”用于作品署名。站内不要用“宿舍 / Room 622”（用户要求，显学生气），统一“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。版权 / 页脚署名只用 `SixTT Studio`，**不写真实姓名**（用户 2026-12-28 确认）。
 - **站点法律页范围**：`/privacy/`、`/terms/`、`/copyright/` 只写 SixTT Studio **网站自身**的隐私政策 / 用户协议 / 版权声明（`copy.ts` 的 `privacy` / `terms` / `copyright`，`Legal.astro` 分节渲染）；不写任何 App / 作品的数据处理、账号注销等内容，也不代管作品协议。作品详情页的「数据与隐私」只做展示说明，不链接本站隐私页；作品自己的隐私 / 协议由作品负责。版权声明页由页脚版权区链接，中英路径 `/copyright/`、`/en/copyright/`。
-- **版权 / 许可**：站点内容保留所有权利的口径写在 `/copyright/`；页脚版权行与 `copy.ts` 的 `common.copyright` / `common.copyrightNotice` 同步。各作品和素材的版权归各作者，站点只按授权展示。仓库尚无 LICENSE，**不要自行添加开源许可证或改许可决定**（等用户定，见交接）。
+- **版权 / 许可**：站点内容保留所有权利的口径写在 `/copyright/`；页脚版权行与 `copy.ts` 的 `common.copyright` / `common.copyrightNotice` 同步。各作品和素材的版权归各作者，站点只按授权展示；欢迎他人投稿展示自己的作品，但不得复制站点代码或内容。仓库不设 LICENSE（2026-12-29 用户决定），**不要自行添加或更换 LICENSE**。
 - **GitHub 链接**：`src/data/site.ts` 的 `github` 指向项目仓库 `https://github.com/wamingmo/sixtt-studio`（导航 / 页脚 / 关于页共用）。
-- **仓库内容边界**：本仓库只是展示页（Astro 代码 + 作品展示数据/图标/截图/封面），**不含任何作品源码，也不含 APK 本体**。App 用 `downloadUrl` 外链下载地址，Web 用 `downloadUrl` + `downloadLabel`（如“打开网页”）外链跳转；不做 iframe 嵌入。作品源码留在各自仓库/托管。平台类型按真实写（Android / Web / Windows / Linux，`platform` 自由文本）；当前数据模型一个作品只有一个 `platform` 和一个 `downloadUrl`（多平台需拆条目或改代码）；Web 作品没有已部署的公开地址就只能用 `status: 'upcoming'` 占位。
+- **仓库内容边界**：本仓库是展示站（Astro 代码 + 作品展示数据/图标/截图/封面），**不含 APK 本体**。App 用 `downloadUrl` 外链下载地址，Web 用 `downloadUrl` + `downloadLabel`（如“打开网页”）外链跳转；不做 iframe 嵌入。作品源码默认留在各自仓库/托管；作者确实要把源码放进本站时，统一放 `works/<slug>/`（每作品一个文件夹，自带 README / 可选 LICENSE，不放 APK、依赖、构建产物、密钥），见 [添加作品指南](doc/添加作品指南.md) 2.1。`works/` 只是源码归档，站点不展示 / 不链接源码，展示入口仍是 `downloadUrl`（成品下载 / 线上地址）。平台类型按真实写（Android / Web / Windows / Linux，`platform` 自由文本）；当前数据模型一个作品只有一个 `platform` 和一个 `downloadUrl`（多平台需拆条目或改代码）；Web 作品没有已部署的公开地址就只能用 `status: 'upcoming'` 占位。
 
 ## 5. 用户的硬性要求
 
@@ -86,13 +87,13 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
   - 站点隐私政策 / 用户协议只覆盖网站自身；作品（记账 App 等）的协议 / 隐私由作品自己负责，本站不代管；
   - App 端的隐私政策 / 用户协议、账号注销 / 数据删除入口属于 `D:\jizhang-app`，不在本站范围；不要上传 `.signing/` / keystore / 密码；公开下载可行性按 README 清单核对；
   - 站点内容里不编功能、版本、上架状态；英文文案是 AI 初稿，发布前用户自己过一遍。
-- **不要自行添加或更换仓库 LICENSE / 开源许可证**；版权和许可口径的最终决定由用户做（当前未定，见交接）。
+- **不要自行添加或更换仓库 LICENSE / 开源许可证**；版权与许可口径已定（2026-12-29）：不设 LICENSE、站点保留所有权利，欢迎作品投稿展示、不欢迎抄站，见交接。
 
 ## 6. 常见改动入口
 
 | 想改什么 | 动哪里 |
 | --- | --- |
-| 加 / 改作品（外部贡献者 / AI） | **先完整读 [doc/添加作品指南.md](doc/添加作品指南.md)** → 只改自己作品的 `src/data/apps.ts` 条目 + `public/apps/<slug>/` 素材 → `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
+| 加 / 改作品（外部贡献者 / AI） | **先完整读 [doc/添加作品指南.md](doc/添加作品指南.md)** → 只改自己作品的 `src/data/apps.ts` 条目 + `public/apps/<slug>/` 素材（确需放源码再加 `works/<slug>/`）→ `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
 | 改界面文案（中英） | `src/data/copy.ts`（`zh` / `en` 同步） |
 | 改视觉 / 主题色 | `src/styles/global.css`（变量在 `:root`） |
 | 改首页 / 详情 / 关于 / 支持 | `src/views/*.astro`，路由在 `src/pages/` |
