@@ -1,14 +1,16 @@
 // 用本机 Edge 无头浏览器 + CDP 做整页截图和横向溢出检查。
 // 用法（先 npm run preview / npm run dev）：
 //   node scripts/qa-shots.mjs
-// 可选环境变量：SITE_URL（默认 http://127.0.0.1:4321）、EDGE_PATH、SHOT_DIR（默认 preview）
+// 可选环境变量：SITE_URL（默认 http://localhost:4321）、EDGE_PATH、SHOT_DIR（默认 preview）
+// 注意：Astro 7 preview 可能只监听 IPv6 ::1，localhost 比 127.0.0.1 可靠。
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { apps } from '../src/data/apps.ts';
 
 const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = Number(process.env.QA_PORT || 9333);
-const BASE = (process.env.SITE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
+const BASE = (process.env.SITE_URL || 'http://localhost:4321').replace(/\/$/, '');
 const OUT = process.env.SHOT_DIR || 'preview';
 const PROFILE = join(process.cwd(), '.edge-profile-cdp');
 const ONLY = process.env.QA_ONLY || '';
@@ -16,18 +18,35 @@ const SKIP_INTERACTIONS = process.env.QA_SKIP_INTERACTIONS === '1';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const SPECS = [
+// 固定页面（中英 + 404）；作品详情页按 apps.ts 自动生成，加新作品不用改这里。
+const STATIC_SPECS = [
   { name: 'home-zh-desktop', url: '/', width: 1440, height: 1000, mobile: false, file: 'qa-home-zh-1440.png' },
   { name: 'home-zh-mobile', url: '/', width: 390, height: 844, mobile: true, file: 'qa-home-zh-390.png' },
   { name: 'home-en-desktop', url: '/en/', width: 1440, height: 1000, mobile: false, file: 'qa-home-en-1440.png' },
-  { name: 'detail-zh-desktop', url: '/apps/jizhang/', width: 1440, height: 1000, mobile: false, file: 'qa-detail-zh-1440.png' },
-  { name: 'detail-zh-mobile', url: '/apps/jizhang/', width: 390, height: 844, mobile: true, file: 'qa-detail-zh-390.png' },
-  { name: 'detail-en-desktop', url: '/en/apps/jizhang/', width: 1440, height: 1000, mobile: false, file: 'qa-detail-en-1440.png' },
-  { name: 'diy-mobile', url: '/apps/diy-card/', width: 390, height: 844, mobile: true, file: 'qa-diy-zh-390.png' },
-  { name: 'about-desktop', url: '/about/', width: 1440, height: 1000, mobile: false, file: 'qa-about-zh-1440.png' },
-  { name: 'support-desktop', url: '/support/', width: 1440, height: 1000, mobile: false, file: 'qa-support-zh-1440.png' },
-  { name: 'privacy-desktop', url: '/privacy/', width: 1440, height: 1000, mobile: false, file: 'qa-privacy-zh-1440.png' },
+  { name: 'home-en-mobile', url: '/en/', width: 390, height: 844, mobile: true, file: 'qa-home-en-390.png' },
+  { name: 'about-zh-desktop', url: '/about/', width: 1440, height: 1000, mobile: false, file: 'qa-about-zh-1440.png' },
+  { name: 'about-en-desktop', url: '/en/about/', width: 1440, height: 1000, mobile: false, file: 'qa-about-en-1440.png' },
+  { name: 'support-zh-desktop', url: '/support/', width: 1440, height: 1000, mobile: false, file: 'qa-support-zh-1440.png' },
+  { name: 'support-en-desktop', url: '/en/support/', width: 1440, height: 1000, mobile: false, file: 'qa-support-en-1440.png' },
+  { name: 'privacy-zh-desktop', url: '/privacy/', width: 1440, height: 1000, mobile: false, file: 'qa-privacy-zh-1440.png' },
+  { name: 'privacy-en-desktop', url: '/en/privacy/', width: 1440, height: 1000, mobile: false, file: 'qa-privacy-en-1440.png' },
+  { name: 'terms-zh-desktop', url: '/terms/', width: 1440, height: 1000, mobile: false, file: 'qa-terms-zh-1440.png' },
+  { name: 'terms-en-desktop', url: '/en/terms/', width: 1440, height: 1000, mobile: false, file: 'qa-terms-en-1440.png' },
+  { name: 'copyright-zh-desktop', url: '/copyright/', width: 1440, height: 1000, mobile: false, file: 'qa-copyright-zh-1440.png' },
+  { name: 'copyright-en-desktop', url: '/en/copyright/', width: 1440, height: 1000, mobile: false, file: 'qa-copyright-en-1440.png' },
+  { name: 'not-found-zh-desktop', url: '/__qa-404__/', width: 1440, height: 1000, mobile: false, file: 'qa-404-zh-1440.png' },
 ];
+
+const APP_SPECS = apps.flatMap((app) => [
+  { name: `detail-${app.slug}-zh-desktop`, url: `/apps/${app.slug}/`, width: 1440, height: 1000, mobile: false, file: `qa-detail-${app.slug}-zh-1440.png` },
+  { name: `detail-${app.slug}-zh-mobile`, url: `/apps/${app.slug}/`, width: 390, height: 844, mobile: true, file: `qa-detail-${app.slug}-zh-390.png` },
+  { name: `detail-${app.slug}-en-desktop`, url: `/en/apps/${app.slug}/`, width: 1440, height: 1000, mobile: false, file: `qa-detail-${app.slug}-en-1440.png` },
+  { name: `detail-${app.slug}-en-mobile`, url: `/en/apps/${app.slug}/`, width: 390, height: 844, mobile: true, file: `qa-detail-${app.slug}-en-390.png` },
+]);
+
+const SPECS = [...STATIC_SPECS, ...APP_SPECS];
+
+const failures = [];
 
 mkdirSync(OUT, { recursive: true });
 
@@ -163,6 +182,9 @@ try {
     })()`);
 
     console.log(JSON.stringify({ name: spec.name, ...metrics }));
+    if (metrics.innerWidth !== metrics.scrollWidth) {
+      failures.push(`${spec.name}: horizontal overflow (innerWidth ${metrics.innerWidth}, scrollWidth ${metrics.scrollWidth})`);
+    }
 
     const layout = await send('Page.getLayoutMetrics');
     const contentSize = layout.result?.cssContentSize ?? layout.result?.contentSize;
@@ -200,6 +222,9 @@ try {
       return { opened, expanded, closedAfterSecondClick: !(nav?.classList.contains('is-open') ?? false) };
     })()`);
     console.log(JSON.stringify({ check: 'mobile-menu', ...menuCheck }));
+    if (!menuCheck.opened || menuCheck.expanded !== 'true' || !menuCheck.closedAfterSecondClick) {
+      failures.push(`mobile-menu: ${JSON.stringify(menuCheck)}`);
+    }
 
     await send('Emulation.setDeviceMetricsOverride', {
       width: 1440,
@@ -223,6 +248,17 @@ try {
       return { opened, src, closed: !dialog?.open };
     })()`);
     console.log(JSON.stringify({ check: 'lightbox', ...lightboxCheck }));
+    if (!lightboxCheck.opened || !lightboxCheck.closed) {
+      failures.push(`lightbox: ${JSON.stringify(lightboxCheck)}`);
+    }
+  }
+
+  if (failures.length) {
+    console.error(`QA FAILED (${failures.length}):`);
+    for (const failure of failures) console.error(`  - ${failure}`);
+    process.exitCode = 1;
+  } else {
+    console.log('QA OK: no horizontal overflow; mobile menu and lightbox passed.');
   }
 
   await send('Browser.close');
