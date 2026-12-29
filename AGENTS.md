@@ -18,7 +18,7 @@
 
 | 区域 | 范围 | 谁能改 |
 | --- | --- | --- |
-| 公共贡献区 | `src/data/apps.ts` 里**自己作品**的条目；`public/apps/<slug>/` 里自己作品的素材；`works/<slug>/` 里自己作品的源码（可选，见添加作品指南） | 外部贡献者（含其 AI）；fork + PR，不改别人的作品 |
+| 公共贡献区 | `src/data/apps.ts` 里**自己作品**的条目；`public/apps/<slug>/` 里自己作品的素材；`works/<slug>/` 里自己作品的源码（可选，见添加作品指南） | 外部贡献者（含其 AI）；fork + PR 只允许新增作品（新 slug 条目 + 新素材目录），不改已有作品；修改已有作品由站长做 |
 | 站长维护区 | `src/data/site.ts`、`src/data/copy.ts`、`src/layouts/`、`src/components/`、`src/views/`、`src/pages/`、`src/styles/`、`astro.config.mjs`、`.github/`、`package.json`、`README*.md`、`AGENTS.md`、`doc/`、法律 / 版权声明、域名 / 部署 / 统计 / 品牌 / 署名 | 站长 wamingmo |
 | 作品版权 | 作品与素材的版权归各作者；站点只按授权展示；站点自身内容的使用规则见 `/copyright/` 版权声明页 | 作者保留版权；投稿 / 展示不改变归属 |
 | 个人 harness（不提交） | `.local/<handle>/`：个人 AI 规则、笔记、脚本；已 gitignore，不进仓库 | 每位开发者自己 |
@@ -37,8 +37,10 @@ SixTT Studio 是 622 工作室的小作品展示站（Astro 7 纯静态、中英
 npm install
 npm run dev        # 开发，http://localhost:4321/
 npm run build      # 产物 dist/
+npm run check      # 类型检查（astro check）
+npm run validate   # 作品内容校验（CI 的 PR 范围检查需 PR_BASE_SHA）
 npm run preview    # 预览 dist/，http://localhost:4321/
-npm run qa         # 整页截图 + 溢出 / 菜单 / 灯箱检查；需 preview 在 4321（SITE_URL=http://localhost:4321）+ 本机 Edge
+npm run qa         # 整页截图 + 溢出 / 菜单 / 灯箱检查；需 preview 在 4321（默认 http://localhost:4321）+ 本机 Edge
 ```
 
 DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启动 Edge 需要 full access。验证结果写交接。
@@ -58,7 +60,9 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | `src/styles/global.css` | 设计变量 + 全部样式（暖白 / 珊瑚橙） |
 | `public/apps/` | 作品图标、截图、DIY 占位 SVG |
 | `works/` | 可选：作品源码，按作品分 `works/<slug>/`（作者坚持放本站仓库时）；见 [doc/添加作品指南.md](doc/添加作品指南.md) 2.1 |
-| `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA |
+| `scripts/qa-shots.mjs` | Edge CDP 整页截图 + QA（固定页面 + 按 `apps.ts` 自动生成作品详情页） |
+| `scripts/validate-content.mjs` | 作品内容校验（`npm run validate`）+ CI 的 PR 范围检查 |
+| `.github/workflows/` | `deploy.yml`（main push 部署）；`pr-check.yml`（PR 建议性检查，不阻断合并；`checks-override` 标签放行） |
 
 > 除 `src/data/apps.ts`（只限自己的作品条目）、`public/apps/<slug>/`（自己的素材）和 `works/<slug>/`（自己的源码，可选）外，其余文件默认属于站长维护区，见第 0.1 节。
 
@@ -71,6 +75,7 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 - **统计**：`import.meta.env.PROD && !site.preview && WebsiteId 非空` 时才注入 Umami（`BaseLayout.astro:21`）。Website ID 填 `site.ts` 或环境变量 `PUBLIC_UMAMI_WEBSITE_ID`；脚本地址默认 `https://cloud.umami.is/script.js`（`.env.example`）。启用前先更新站点隐私页的统计说明。
 - **下载计数**：详情页两个下载按钮带 `data-umami-event="download-<slug>"`（`AppDetail.astro:90`、`:229`）。口径是**按钮点击**，不是下载完成量或安装量，不能对外说成真实下载数。
 - **路由**：中文在根路径、英文在 `/en/`；站内链接必须用 `href()`（`src/lib/url.ts`），语言切换由页面传 `altPath`。当前 `base: '/'`；以后改域名 / 子路径时同步改 `astro.config.mjs` 的 `site`、`base`。
+- **PR 检查 / 放行**：`.github/workflows/pr-check.yml` 在 `pull_request` 上跑 build、check、validate；**默认不是 required check**（红了也能合并）；维护者给 PR 加 `checks-override` 标签后跳过检查并显示通过（标签需先在仓库 Labels 里建好）。外部 PR 只允许新增作品（`apps.ts` 新条目 + 新 slug 的 `public/apps/<slug>/`，可选 `works/<slug>/`）；改已有作品条目 / 素材会被 validate 拦下，但可被站长放行。本地 `npm run validate` 只查内容；设 `PR_BASE_SHA` 才做范围检查。
 - **记账 App 事实**：来源 `D:\jizhang-app`（README / DESIGN / docs/交接 / docs/发版 / docs/变现讨论与计划）；强制登录 + uniCloud 云同步 + 双人共享；不是公开上架产品；官网用的图标 / 截图来自 App 仓库（见 README）。不编功能、版本、上架状态。
 - **DIY 卡片**：室友的 Web 作品；目前只有“一个 DIY 卡片的网页”这一条事实，署名选“622 出品”，其余素材不要编（待补项见交接）。
 - **品牌 / 署名**：`SixTT Studio`；“622 出品”用于作品署名。站内不要用“宿舍 / Room 622”（用户要求，显学生气），统一“工作室 / Studio 622”；“622 出品”保留，名字来自门牌号（6 和 22 → SixTT）的说法暂留。版权 / 页脚署名只用 `SixTT Studio`，**不写真实姓名**（用户 2026-12-28 确认）。
@@ -93,20 +98,22 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 
 | 想改什么 | 动哪里 |
 | --- | --- |
-| 加 / 改作品（外部贡献者 / AI） | **先完整读 [doc/添加作品指南.md](doc/添加作品指南.md)** → 只改自己作品的 `src/data/apps.ts` 条目 + `public/apps/<slug>/` 素材（确需放源码再加 `works/<slug>/`）→ `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（脚本只覆盖写死的几个页面） |
-| 改界面文案（中英） | `src/data/copy.ts`（`zh` / `en` 同步） |
+| 加 / 改作品（外部贡献者 / AI） | **先完整读 [doc/添加作品指南.md](doc/添加作品指南.md)** → 只改自己作品的 `src/data/apps.ts` 条目 + `public/apps/<slug>/` 素材（确需放源码再加 `works/<slug>/`）→ `npm run build` → `npm run preview` 手看新页面 → `npm run qa`（覆盖所有路由） |
+| 改界面文案（中英） | `src/data/copy.ts`：`en` 用 `typeof zh` 约束，缺 / 多 key 靠 `npm run check` 报错 |
 | 改视觉 / 主题色 | `src/styles/global.css`（变量在 `:root`） |
 | 改首页 / 详情 / 关于 / 支持 | `src/views/*.astro`，路由在 `src/pages/` |
 | 改统计 | `src/data/site.ts` 的 `analytics.umami` 或环境变量；启用前见第 4 节 |
 | 发布 / 部署 | 先读 [doc/部署.md](doc/部署.md) 并确认；不要在未确认时执行 |
-| 本地验收 / 截图 | `npm run preview` → `npm run qa` |
+| 本地验收 / 截图 | `npm run preview` → `npm run qa`；改作品数据再跑 `npm run validate` |
+| 验收外部 PR | 看 PR Check（build / check / validate）结果；它不强制通过，确认没问题可直接合并，也可加 `checks-override` 标签放行 |
 
 ## 7. 已知坑（会复发的）
 
 - **同一文件不要在一个工具批次里并行 `edit`**：Windows 上并发 `ReplaceFileW` 会报 `cannot write ... EIO (Win32 1175)`，这不是工作区权限问题；同一路径串行改、不同文件可并行，失败后串行重试即可。DSH 的实现是“临时文件 + ReplaceFileW”，没有并发重试。
 - `.phone` 的 `position: relative` 写在 hero 之后，会盖掉 hero 手机的 `position: absolute`；需要绝对定位时用 `.phone.xxx` 提高优先级（已踩过）。
 - 用 `msedge --headless --screenshot --window-size=390,...` 截手机尺寸会错位（窗口最小宽度）；用 `scripts/qa-shots.mjs` 的 CDP `Emulation.setDeviceMetricsOverride`。横向溢出以 `innerWidth === scrollWidth` 判断，不能只看截图。
-- `npm run qa` 需要 preview 在 4321 且本机有 Edge；当前 `base` 是 `/`，`SITE_URL=http://localhost:4321` 即可（以后改回子路径要同步改）。**Astro 7 preview 可能只监听 IPv6 `::1`**：`127.0.0.1:4321` 可能被拒，QA 用 `localhost` / `[::1]`。在 DSH 沙箱里启动 Edge 需要 full access（workspace-write 下会报 `No Edge page target`）。
+- `npm run qa` 需要 preview 在 4321 且本机有 Edge；当前 `base` 是 `/`，脚本默认 `SITE_URL=http://localhost:4321`（以后改回子路径要同步改）。**Astro 7 preview 可能只监听 IPv6 `::1`**：`127.0.0.1:4321` 可能被拒，QA 用 `localhost` / `[::1]`。在 DSH 沙箱里启动 Edge 需要 full access（workspace-write 下会报 `No Edge page target`）。
+- `npm run validate` 不带 `PR_BASE_SHA` 时只读本地文件；带 `PR_BASE_SHA` 时用 Node `child_process` 调 git，DSH 沙箱下管道会被拒（`spawnSync git EPERM`），需 full access；CI 里正常。
 - GitHub Pages 免费账号只能从 **public** 仓库发布（私有仓库 Pages 要 GitHub Pro）；博客 `wamingmo.github.io`（另一个仓库、根路径）与本站互不干扰。
 - GitHub Pages 绑定自定义域名后，原来的 `https://<user>.github.io/<repo>/` 会自动 301 到自定义域名，没有开关可以关掉（旧地址不是第二份站点）；一个自定义域名只能绑一个 Pages 站点。
 - 阿里云云解析 DNS「添加记录」里把记录类型从 A 切到 CNAME 后，可能仍显示 A 记录的值校验（“A记录的记录值为IPv4形式”）；清空重填 / 重新选类型 / 关掉重开 / 刷新即可，值本身没问题。
@@ -121,11 +128,13 @@ DSH 沙箱备注：npm 缓存要放本地 `D:\ShowVibeAppPage\.npm-cache`；启�
 | 方式 | 管什么 | 注意 |
 | --- | --- | --- |
 | `npm run build` | 静态构建 / 页面生成 | 改代码后；产物在 `dist/` |
-| `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 需 preview 在 4321 + 本机 Edge + `SITE_URL=http://localhost:4321`；DSH 沙箱需 full access；脚本只覆盖写死的几个页面 |
+| `npm run check` | TS / Astro 类型检查（含 `copy.ts` 的 `en: typeof zh`） | 改文案或 `.ts` 后；`build` 不做类型检查 |
+| `npm run validate` | 作品字段 / 素材文件 / 体积 / 禁用文件类型；设 `PR_BASE_SHA` 时加 PR 范围检查 | 改 `apps.ts` / 素材 / `works/` 后；warning 不阻断 |
+| `npm run qa` | 页面无横向溢出、菜单、截图灯箱 | 需 preview 在 4321 + 本机 Edge；默认 `SITE_URL=http://localhost:4321`，DSH 沙箱需 full access；固定页面 + 按 `apps.ts` 生成的作品详情页，任一失败退出码 1 |
 | 部署后浏览器实测 | 真实 URL、深链接、资源、统计脚本 | 以线上实测为准；结果写交接 |
 | Umami 后台 | 页面访问 / `download-*` 点击 | 启用并上线后才有 |
 
-项目没有单测 / CI。最近一次验证结果与未验证项在交接。
+项目没有单测；CI 只有 GitHub Actions 的部署（main push，`deploy.yml`）和 PR 建议性检查（`pr-check.yml`，不阻断合并）。最近一次验证结果与未验证项在交接。
 
 ## 9. 文档分工与索引
 

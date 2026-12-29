@@ -23,6 +23,8 @@ English | [简体中文](README.md)
 npm install
 npm run dev        # dev: http://localhost:4321/
 npm run build      # output in dist/
+npm run check      # type check (astro check)
+npm run validate   # content validation (fields / assets / sizes, etc.)
 npm run preview    # preview the build: http://localhost:4321/
 ```
 
@@ -31,7 +33,7 @@ npm run preview    # preview the build: http://localhost:4321/
 
 > If `127.0.0.1:4321` does not open on your machine, use `localhost:4321` (Astro 7 preview may listen only on IPv6 `::1`).
 
-Optional: `npm run qa` (with `npm run preview` running on port 4321; the site base is now `/`, so `SITE_URL=http://localhost:4321` works: `$env:SITE_URL='http://localhost:4321'; npm run qa`) outputs full-page screenshots to `preview/` using local Edge in headless mode and checks horizontal overflow, the mobile menu and the screenshot lightbox. Requires Edge; it fails without it.
+Optional: `npm run qa` (with `npm run preview` running on port 4321; the script defaults to `http://localhost:4321`, override with `SITE_URL`) outputs full-page screenshots to `preview/` using local Edge in headless mode and checks every route (Chinese and English pages plus 404) for horizontal overflow, the mobile menu and the screenshot lightbox; the script exits with code 1 if any check fails. Requires Edge; it fails without it.
 
 ## Analytics (Umami Cloud, recommended)
 
@@ -100,7 +102,9 @@ Full field reference, asset requirements, hidden rules and constraints are in [d
 1. Add an entry to the `apps` array in `src/data/apps.ts` (follow existing entries: `name`, `tagline`, `description`, `tags`, `icon`, `screenshots`, `features`, `changelog`, `downloadUrl`, etc.; both Chinese and English).
 2. Put assets under `public/apps/<slug>/` and use paths like `/apps/<slug>/...`.
 3. Keep the Chinese and English copy structurally identical; the site generates `/apps/<slug>/` and `/en/apps/<slug>/` automatically.
-4. Run `npm run build` to check for errors, then `npm run qa` to review the screenshots.
+4. Run `npm run build`, `npm run check` and `npm run validate`, then `npm run qa` to review the screenshots.
+
+External contributions go through fork + PR and automatically run `.github/workflows/pr-check.yml` (build / check / validate; **advisory checks that never block merging**). The maintainer can merge anyway when satisfied, or add the `checks-override` label to skip the checks.
 
 When editing `copy.ts`: Chinese lives under `zh`, English under `en`, and both sides must have the same keys.
 

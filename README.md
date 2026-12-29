@@ -23,6 +23,8 @@
 npm install
 npm run dev        # 开发：http://localhost:4321/
 npm run build      # 产物在 dist/
+npm run check      # 类型检查（astro check）
+npm run validate   # 作品内容校验（字段 / 素材 / 体积等）
 npm run preview    # 预览构建产物：http://localhost:4321/
 ```
 
@@ -31,7 +33,7 @@ npm run preview    # 预览构建产物：http://localhost:4321/
 
 > 如果本机 `127.0.0.1:4321` 打不开，用 `localhost:4321`（Astro 7 preview 可能只监听 IPv6 `::1`）。
 
-可选：`npm run qa`（先让 `npm run preview` 跑在 4321 端口；站点 base 现在是 `/`，`SITE_URL` 用 `http://localhost:4321` 即可：`$env:SITE_URL='http://localhost:4321'; npm run qa`）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，并检查横向溢出、移动端菜单和截图灯箱。需要 Edge；本机没有会失败。
+可选：`npm run qa`（先让 `npm run preview` 跑在 4321 端口；脚本默认连 `http://localhost:4321`，可用 `SITE_URL` 覆盖）会用本机 Edge 无头浏览器输出整页截图到 `preview/`，检查所有路由（中英页面 + 404）的横向溢出、移动端菜单和截图灯箱；有失败时脚本以退出码 1 结束。需要 Edge；本机没有会失败。
 
 ## 访问统计（Umami Cloud，推荐）
 
@@ -100,7 +102,9 @@ doc/
 1. 在 `src/data/apps.ts` 的 `apps` 数组里加一条（照现有条目填：`name`、`tagline`、`description`、`tags`、`icon`、`screenshots`、`features`、`changelog`、`downloadUrl` 等，中英都要）。
 2. 素材放到 `public/apps/<slug>/`，路径用 `/apps/<slug>/...`。
 3. 文案里中英文保持同一结构；页面会自动生成 `/apps/<slug>/` 和 `/en/apps/<slug>/`。
-4. `npm run build` 看有没有报错；再 `npm run qa` 看截图。
+4. `npm run build`、`npm run check`、`npm run validate` 都过一遍；再 `npm run qa` 看截图。
+
+外部投稿走 fork + PR 时，会自动跑 `.github/workflows/pr-check.yml`（build / check / validate，**建议性检查，不阻断合并**）；维护者确认没问题可直接合并，也可给 PR 加 `checks-override` 标签跳过检查。
 
 查 `copy.ts` 时注意：中文在 `zh`、英文在 `en`，两边的 key 必须一样。
 
